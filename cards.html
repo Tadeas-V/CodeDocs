@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>CodeCards</title>
+    <title>CodeDocs - CodeCards</title>
     
     <script>
         (function () {
@@ -18,7 +18,7 @@
 </head>
 
 <body>
-    <div class="wrap">
+    <div class="content">
         <header class="head">
             <div>
                 <h1>CodeCards</h1>
@@ -29,12 +29,71 @@
             </button>
         </header>
         
-        <input class="search" id="search" type="search" placeholder="Hledat jazyk…" aria-label="Hledat jazyk" autocomplete="off">
+        <input  class="search"
+                id="search"
+                type="search"
+                placeholder="Hledat jazyk…"
+                aria-label="Hledat jazyk"
+                autocomplete="off">
+
+        <section class="group">
+            <h2>Hlavní předměty</h2>
+
+            <div class="grid">
+                <a href="./pages/math/index.html" class="card math">
+                    <span class="ext">math-page</span>
+                    <span class="status active"></span>
+                    <strong>Matematika</strong>
+                    <span class="desc">Příklady, řešení, učení</span>
+                </a>
+
+                <a href="./pages/math/math-help.html" class="card math-help">
+                    <span class="ext">math-sub-page</span>
+                    <span class="status active"></span>
+                    <strong>MathHelp</strong>
+                    <span class="desc">Příklady, řešení, učení</span>
+                </a>
+                
+                <a href="./pages/czech/index.html" class="card czech">
+                    <span class="ext">czech-page</span>
+                    <span class="status active"></span>
+                    <strong>Český jazyk</strong>
+                    <span class="desc">Literatura, četba, gramatika</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="group">
+            <h2>Licence</h2>
+
+            <div class="grid">
+                <a href="./pages/licence/czech/index.html" class="card">
+                    <span class="ext">licence</span>
+                    <span class="status progress"></span>
+                    <strong>Czech licence</strong>
+                    <span class="desc">Česká licence</span>
+                </a>
+
+                <a href="./pages/licence/english/index.html" class="card">
+                    <span class="ext">licence</span>
+                    <span class="status progress"></span>
+                    <strong>English licence</strong>
+                    <span class="desc">Anglická licence</span>
+                </a>
+            </div>
+        </section>
 
         <section class="group">
             <h2>Pomocné (návodové) stránky</h2>
 
             <div class="grid">
+                <a class="card home-preview" href="./index.html">
+                    <span class="ext">home-page</span>
+                    <span class="status active"></span>
+                    <strong>Home page</strong>
+                    <span class="desc">Description</span>
+                </a>
+                
                 <a class="card prism-help" href="./pages/prism-help.html">
                     <span class="ext">sub-page</span>
                     <span class="status active"></span>
@@ -55,28 +114,28 @@
             <h2>Webové technologie</h2>
 
             <div class="grid">
-                <a href="pages/in-progress/index.html" class="card lang-html">
+                <a href="./pages/in-progress/index.html" class="card lang-html">
                     <span class="ext">.html</span>
                     <span class="status progress"></span>
                     <strong>HTML</strong>
                     <span class="desc">Struktura webových stránek</span>
                 </a>
 
-                <a href="pages/in-progress/index.html" class="card lang-css">
+                <a href="./pages/in-progress/index.html" class="card lang-css">
                     <span class="ext">.css</span>
                     <span class="status progress"></span>
                     <strong>CSS</strong>
                     <span class="desc">Vzhled a rozložení</span>
                 </a>
 
-                <a href="pages/in-progress/index.html" class="card lang-js">
+                <a href="./pages/in-progress/index.html" class="card lang-js">
                     <span class="ext">.js</span>
                     <span class="status progress"></span>
                     <strong>JavaScript</strong>
                     <span class="desc">Skripty ve webovém prohlížeči</span>
                 </a>
 
-                <a href="pages/in-progress/index.html" class="card lang-php">
+                <a href="./pages/in-progress/index.html" class="card lang-php">
                     <span class="ext">.php</span>
                     <span class="status progress"></span>
                     <strong>PHP</strong>
@@ -89,30 +148,30 @@
             <h2>Programovací jazyky</h2>
 
             <div class="grid">
-                <a href="pages/in-progress/index.html" class="card lang-py">
+                <a href="./pages/in-progress/index.html" class="card lang-py">
                     <span class="ext">.py</span>
                     <span class="status progress"></span>
                     <strong>Python</strong>
                     <span class="desc">Univerzální a čitelný jazyk</span>
                 </a>
                 
-                <a href="pages/in-progress/index.html" class="card lang-c">
+                <a href="./pages/c/index.html" class="card lang-c">
                     <span class="ext">.c</span>
-                    <span class="status progress"></span>
+                    <span class="status active"></span>
                     <strong>C</strong>
                     <span class="desc">Základ systémového programování</span>
                 </a>
                 
-                <a href="pages/in-progress/index.html" class="card lang-cpp">
+                <a href="./pages/in-progress/index.html" class="card lang-cpp">
                     <span class="ext">.cpp</span>
                     <span class="status progress"></span>
                     <strong>C++</strong>
                     <span class="desc">Objekty, šablony, STL</span>
                 </a>
                 
-                <a href="pages/in-progress/index.html" class="card lang-cs">
+                <a href="./pages/cs/index.html" class="card lang-cs">
                     <span class="ext">.cs</span>
-                    <span class="status progress"></span>
+                    <span class="status active"></span>
                     <strong>C#</strong>
                     <span class="desc">.NET a objektové programování</span>
                 </a>
@@ -123,28 +182,28 @@
             <h2>Skriptovací jazyky</h2>
 
             <div class="grid">
-                <a href="pages/in-progress/index.html" class="card lang-sh">
+                <a href="./pages/sh/index.html" class="card lang-sh">
                     <span class="ext">.sh</span>
-                    <span class="status progress"></span>
+                    <span class="status active"></span>
                     <strong>Bash</strong>
                     <span class="desc">Příkazový řádek v Linuxu</span>
                 </a>
                 
-                <a href="pages/in-progress/index.html" class="card lang-ps1">
+                <a href="./pages/in-progress/index.html" class="card lang-ps1">
                     <span class="ext">.ps1</span>
                     <span class="status progress"></span>
                     <strong>PowerShell</strong>
                     <span class="desc">Skriptování ve Windows</span>
                 </a>
                 
-                <a href="pages/in-progress/index.html" class="card lang-bat">
+                <a href="./pages/in-progress/index.html" class="card lang-bat">
                     <span class="ext">.bat</span>
                     <span class="status progress"></span>
                     <strong>Batch / CMD</strong>
                     <span class="desc">Dávkové soubory</span>
                 </a>
                 
-                <a href="pages/in-progress/index.html" class="card lang-ahk">
+                <a href="./pages/in-progress/index.html" class="card lang-ahk">
                     <span class="ext">.ahk</span>
                     <span class="status progress"></span>
                     <strong>AutoHotkey</strong>
@@ -158,35 +217,35 @@
             <h2>Data & Databáze</h2>
 
             <div class="grid">
-                <a href="pages/in-progress/index.html" class="card lang-json">
+                <a href="./pages/in-progress/index.html" class="card lang-json">
                     <span class="ext">.json</span>
                     <span class="status progress"></span>
                     <strong>JSON</strong>
                     <span class="desc">Výměnný formát dat</span>
                 </a>
                 
-                <a href="pages/in-progress/index.html" class="card lang-jsonl">
+                <a href="./pages/in-progress/index.html" class="card lang-jsonl">
                     <span class="ext">.jsonl</span>
                     <span class="status progress"></span>
                     <strong>JSON Lines</strong>
                     <span class="desc">JSON po řádcích</span>
                 </a>
                 
-                <a href="pages/in-progress/index.html" class="card lang-xml">
+                <a href="./pages/in-progress/index.html" class="card lang-xml">
                     <span class="ext">.xml</span>
                     <span class="status progress"></span>
                     <strong>XML</strong>
                     <span class="desc">Značkovací formát</span>
                 </a>
                 
-                <a href="pages/in-progress/index.html" class="card lang-yaml">
+                <a href="./pages/in-progress/index.html" class="card lang-yaml">
                     <span class="ext">.yaml</span>
                     <span class="status progress"></span>
                     <strong>YAML</strong>
                     <span class="desc">Konfigurační soubory</span>
                 </a>
                 
-                <a href="pages/in-progress/index.html" class="card lang-sql">
+                <a href="./pages/in-progress/index.html" class="card lang-sql">
                     <span class="ext">.sql</span>
                     <span class="status progress"></span>
                     <strong>SQL / MySQL</strong>
@@ -200,47 +259,27 @@
             <h2>Dokumentace</h2>
 
             <div class="grid">
-                <a href="pages/in-progress/index.html" class="card lang-md">
+                <a href="./pages/in-progress/index.html" class="card lang-md">
                     <span class="ext">.md</span>
                     <span class="status progress"></span>
                     <strong>Markdown</strong>
                     <span class="desc">Formátovaný text jednoduše</span>
                 </a>
                 
-                <a href="pages/in-progress/index.html" class="card lang-tex">
+                <a href="./pages/in-progress/index.html" class="card lang-tex">
                     <span class="ext">.tex</span>
                     <span class="status progress"></span>
                     <strong>LaTeX</strong>
                     <span class="desc">Diagramy z textu</span>
                 </a>
                 
-                <a href="pages/in-progress/index.html" class="card lang-mmd">
+                <a href="./pages/in-progress/index.html" class="card lang-mmd">
                     <span class="ext">.mmd</span>
                     <span class="status progress"></span>
                     <strong>Mermaid</strong>
                     <span class="desc">Sazba dokumentů a vzorců</span>
                 </a>
                 
-            </div>
-        </section>
-
-        <section class="group">
-            <h2>Jiné učení</h2>
-
-            <div class="grid">
-                <a href="pages/in-progress/index.html" class="card math">
-                    <span class="ext">sub-page</span>
-                    <span class="status progress"></span>
-                    <strong>Matematika</strong>
-                    <span class="desc">Příklady, řešení, učení</span>
-                </a>
-                
-                <a href="pages/in-progress/index.html" class="card czech">
-                    <span class="ext">sub-page</span>
-                    <span class="status progress"></span>
-                    <strong>Český jazyk</strong>
-                    <span class="desc">Literatura, četba, gramatika</span>
-                </a>
             </div>
         </section>
         

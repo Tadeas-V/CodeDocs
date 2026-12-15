@@ -1,107 +1,151 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <link rel="stylesheet" href="../../styles/math-style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeDocs - Matematika</title>
 
-    <title>MathDocs</title>
+    <script>
+    /* Nastaví motiv před vykreslením (bez bliknutí): uložená volba, jinak systémová */
+    (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        })();
+    </script>
 
-    <!-- Načtení stylů a skriptu KaTeX -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
-        onload="renderMathInElement(document.body, {
-            delimiters: [
-              {left: '$$', right: '$$', display: true},
-              {left: '$', right: '$', display: false}
-            ]
-        });"></script>
+    <link rel="stylesheet" href="../../styles/cards.css">
+    <link rel="stylesheet" href="../../styles/pages/math.css">
 </head>
 <body>
+    <aside class="sidebar" id="sidebar">
+        <p class="site-name"><a href="../../index.html">CodeDocs</a></p>
+        <p class="site-sub">Matematika</p>
 
-<!--===========================================
-=                 Boční panel                 =
-============================================-->
-
-    <aside class="sidebar">
-        <div class="logo">
-            <h1><a href="./index.html">
-                    📝 MathDocs
-            </a></h1>
+        <div class="site-go-back">
+            <a href="../../cards.html">Zpět na CodeCards</a>
         </div>
 
-        <nav class="menu">
-            <ul>
-                <li><a href="../../index.html">
-                    📖 CodeDocs [Home]
-                </a></li>
-                <li><a href="./js-math-markdown.html">
-                    🔢 JS Math Markdown Editor
-                </a></li>
-                <li><a href="./math-help.html">
-                    📐 MathHelp
-                </a></li>
-            </ul>
-        </nav>
+        <nav class="toc" id="toc" aria-label="Obsah"></nav>
+
+        <button class="theme-toggle" id="theme-toggle" type="button">
+            <span id="theme-label">Tmavý režim</span><span class="swatch" aria-hidden="true"></span>
+        </button>
     </aside>
+
+    <div class="main">
+        <div class="topbar">
+            <button type="button" id="menu-btn" aria-controls="sidebar">Menu</button>
+            <span>CodeDocs</span>
+        </div>
+        <div class="stripe"></div>
+
+        <main class="content">
+            <header class="hero">
+                <h1>Matematika v CodeDocs</h1>
+                <p>
+                    Kromě klasické matematiky (později) tu nalezneme především maturitní a příjímačková přípravná cvičení a úlohy.<br>
+                    Tato stránka slouží primárně pro učení matematiky na <em><strong>maturitu</strong></em> a <em><strong>příjímací zkoužky na vysokou školu</strong></em>.
+                </p>
+            </header>
+
+            <section id="nadpis">
+                <h2>Nadpis</h2>
+                <p>text</p>
+            </section>
+
+            <section id="vyber-karet">
+                <h2>Rozdělení na oddíly</h2>
+
+                <p>Zde je rozdělení na právě v úvodu zmíněné sekce:</p>
+
+                <div class="grid">
+                    <a class="card math-classic" href="../in-progress/index.html">
+                        <span class="ext">Matika</span>
+                        <span class="status progress"></span>
+                        <strong>Klasické učení + úlohy</strong>
+                        <span class="desc">Description</span>
+                    </a>
+
+                    <a class="card math math-graduation" href="./subpage/math-graduation.html">
+                        <span class="ext">Maturita</span>
+                        <span class="status progress"></span>
+                        <strong>Úlohy: Maturita</strong>
+                        <span class="desc">Description</span>
+                    </a>
+                    
+                    <a class="card math math-university" href="../in-progress/index.html">
+                        <span class="ext">Přijímací zkoušky</span>
+                        <span class="status progress"></span>
+                        <strong>Úlohy: Přijímací zkoušky</strong>
+                        <span class="desc">Description</span>
+                    </a>
+                </div>
+            </section>
+
+            <footer>
+                <p>Created by <span class="person">Tadeáš Vosyka</span>.</p>
+                <p>&copy; 2026 — Všechna práva vyhrazena.</p>
+            </footer>
+        </main>
+    </div>
     
-<!--============================================
-=            Hlavní struktura                  =
-=============================================-->
-
-    <main class="content">
-        <h1>MathDocs</h1>
-        <p>
-            Vítejte v dokumentaci MathDocs. Tato stránka složí primárně pro maturitní a příjímačkové učení. Níže tak naleznete ucelený přehled řešení příkladů, nutné vzorečky či pravidla. Tato stránka je tak rozdělena na dvě hlavní části:
-        </p>
-        <ul>
-            <li>Maturitní</li>
-            <li>příjímačkové  (vysokoškolské)</li>
-        </ul>
-
-        <hr>
-
-        <section id="maturita">
-            <h1>Maturitní část</h1>
-            text
-            
-            <h2>Kvadratické rovnice</h2>
-            text
-            <h3>Vzorec:</h3>
-            <p>Vzorec Kvadratické rovnice</p>
-            
-            $$
-                a x^2 \times b x \times c
-            $$
-        </section>
-
-        <hr>
-
-        <section id="prijimacky">
-            <h1>Příjímačkové část (vysokoškolské)</h1>
-            text
-        </section>
-
-<!-------------------  Footer  -------------------->
-        <footer>
-            <p>Created by <i>Google Gemini (AI)</i> and <i>Tadeáš Vosyka</i>.</p>
-            <p>&copy; 2026 — Všechna práva vyhrazena.</p>
-        </footer>
-    </main>
-
+    <!-- PrismJS (autoloader si sám dotáhne jazyky podle class="language-xxx") -->
+    <script src="../../utils/prism.js"></script>
     <script src="../../utils/typography.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const nonactiveLinks = document.querySelectorAll('.sidebar a.nonactive');
+        (function () {
+            var root = document.documentElement;
         
-            nonactiveLinks.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
+            /* --- přepínač motivu --- */
+            var label = document.getElementById('theme-label');
+            function syncLabel() { label.textContent = root.dataset.theme === 'dark' ? 'Světlý režim' : 'Tmavý režim'; }
+            syncLabel();
+            document.getElementById('theme-toggle').addEventListener('click', function () {
+                var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                root.dataset.theme = next;
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                syncLabel();
+            });
+        
+            /* --- menu se staví z <section id> + <h2> --- */
+            var toc = document.getElementById('toc');
+            var sections = document.querySelectorAll('.content section[id]');
+            sections.forEach(function (s) {
+                var a = document.createElement('a');
+                a.href = '#' + s.id;
+                a.textContent = s.querySelector('h2').textContent;
+                toc.appendChild(a);
+            });
+        
+            /* --- zvýraznění aktuální sekce --- */
+            var links = toc.querySelectorAll('a');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id); });
+                });
+            }, { rootMargin: '-15% 0px -75% 0px' });
+            sections.forEach(function (s) { io.observe(s); });
+        
+            /* --- kopírování kódu --- */
+            document.querySelectorAll('.copy').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var code = btn.closest('.code').querySelector('code').textContent;
+                    navigator.clipboard.writeText(code).then(function () {
+                        btn.textContent = 'Copied';
+                        btn.classList.add('done');
+                        setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600);
+                    });
                 });
             });
-        });
+        
+            /* --- mobilní menu --- */
+            var body = document.body;
+            document.getElementById('menu-btn').addEventListener('click', function () { body.classList.toggle('menu-open'); });
+            toc.addEventListener('click', function () { body.classList.remove('menu-open'); });
+        })();
     </script>
 </body>
 </html>

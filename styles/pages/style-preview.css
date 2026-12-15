@@ -1,0 +1,163 @@
+@import url(../primary-style.css);
+
+:root {
+    --brand:        #a855f7;
+    --accent:       #ec4899;
+    --on-accent:    #ffffff;
+}
+
+/* Klávesy kbd */
+kbd {
+    display: inline-block;
+    padding: .15em .5em;
+    font: 600 .85em var(--font-mono);
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-bottom: 2px solid var(--line);
+    border-radius: .3rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+/* Výstup terminálu / systému samp */
+samp {
+    font: 500 .9em var(--font-mono);
+    background: color-mix(in oklab, var(--brand) 10%, var(--surface));
+    padding: .15em .45em;
+    border-radius: .25rem;
+    color: var(--brand-ink);
+    border: 1px solid var(--line);
+}
+
+/* Stylovaná data tabulka */
+table.preview-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: .95rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+table.preview-table th,
+table.preview-table td {
+    padding: .75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}
+
+table.preview-table th {
+    background: var(--surface);
+    color: var(--brand-ink);
+    font-weight: 600;
+}
+
+table.preview-table tr:hover td {
+    background: color-mix(in oklab, var(--brand) 5%, transparent);
+}
+
+/* Vzorník barev a mřížky */
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.swatch-card {
+    padding: .85rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+}
+
+.swatch-color {
+    height: 3.5rem;
+    border-radius: calc(var(--radius) - .2rem);
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.swatch-name {
+    font-weight: 600;
+    font-size: .95rem;
+    color: var(--brand-ink);
+}
+
+.swatch-val {
+    font: 500 .8rem var(--font-mono);
+    color: var(--muted);
+}
+
+/* Tlačítka a formulářové prvky */
+.btn-preview {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .5rem 1.1rem;
+    border-radius: var(--radius);
+    font: 600 .9rem var(--font-body);
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform .1s, opacity .15s;
+}
+
+.btn-primary {
+    background: var(--brand);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    opacity: .9;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    border-color: var(--brand);
+    transform: translateY(-1px);
+}
+
+.input-preview {
+    padding: .5rem .8rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--text);
+    font: 400 .95rem var(--font-body);
+    outline: none;
+    transition: border-color .15s;
+}
+
+.input-preview:focus {
+    border-color: var(--brand);
+}
+
+/* Citace blockquote */
+blockquote {
+    margin: 1.5rem 0;
+    padding: .8rem 1.25rem;
+    border-left: 4px solid var(--brand);
+    background: var(--surface);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-style: italic;
+    color: var(--text);
+}
+
+blockquote cite {
+    display: block;
+    margin-top: .5rem;
+    font-size: .85rem;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--muted);
+}

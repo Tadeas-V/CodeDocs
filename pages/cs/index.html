@@ -1,67 +1,852 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeDocs/CS</title>
-  
-    <link rel="stylesheet" href="../../styles/style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeDocs - CSharp</title>
+
+    <script>
+    /* Nastaví motiv před vykreslením (bez bliknutí): uložená volba, jinak systémová */
+    (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+    })();
+    </script>
+
     <link rel="stylesheet" href="../../styles/prism.css">
+    <link rel="stylesheet" href="../../styles/pages/cs.css">
 </head>
 <body>
+    <aside class="sidebar" id="sidebar">
+        <p class="site-name"><a href="../../index.html">CodeDocs</a></p>
+        <p class="site-sub">C# (CSharp)</p>
 
-<!--===========================================
-=                 Boční panel                 =
-============================================-->
-
-    <aside class="sidebar">
-        <div class="logo">
-            <h1>
-                <a href="../../index.html">
-                    📖 CodeDocs
-                </a>
-            </h1>
+        <div class="site-go-back">
+            <a href="../../cards.html">Zpět na CodeCards</a>
         </div>
 
-        <nav class="menu">
-            <div class="menu-section">
-                <h3>PlaceHolder</h3>
-                
-                <ul>
-                    <li><a href="./sublink" class="nonactive">SubLink</a></li>
-                </ul>
-            </div>
-        </nav>
+        <nav class="toc" id="toc" aria-label="Obsah"></nav>
+
+        <button class="theme-toggle" id="theme-toggle" type="button">
+            <span id="theme-label">Tmavý režim</span><span class="swatch" aria-hidden="true"></span>
+        </button>
     </aside>
-    
-<!--============================================
-=               Hlavní struktura               =
-=============================================-->
 
-    <main class="content">
-        <h1>Header 1</h1>
-        
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere esse cupiditate, corrupti veniam, quam possimus soluta officiis asperiores harum deleniti similique aspernatur officia ex. Sint, assumenda laudantium! Molestiae, assumenda.</p>
-        
-<!-------------------  Footer  -------------------->
-        <footer>
-            <p>Created by <i>Tadeáš Vosyka</i>.</p>
-            <p>&copy; 2026 — Všechna práva vyhrazena.</p>
-        </footer>
-    </main>
+    <div class="main">
+        <div class="topbar">
+            <button type="button" id="menu-btn" aria-controls="sidebar">Menu</button>
+            <span>Jazyk C# &ndash; CodeDocs</span>
+        </div>
+        <div class="stripe"></div>
 
+        <main class="content">
+            <header class="hero">
+                <h1>Jazyk C#</h1>
+                <p>
+                    Komplexní přehled programovacího jazyka C# a platformy .NET, od základních datových typů přes pole, metody a objektové programování (OOP) až po referenční typy a konzolové hry z hodin PRG.
+                </p>
+            </header>
+
+            <!-- ======================================================== -->
+            <!-- 1. ÚVOD DO C# A .NET                                     -->
+            <!-- ======================================================== -->
+            <section id="uvod-do-csharp">
+                <h2>Úvod do C# a prostředí .NET</h2>
+                <p>
+                    <strong>C# (C-Sharp)</strong> je moderní, typově bezpečný a plně objektově orientovaný programovací jazyk vyvinutý společností Microsoft. Běží na virtuálním stroji platformy <strong>.NET</strong> (CLR &ndash; Common Language Runtime), která zajišťuje automatickou správu paměti (Garbage Collector).
+                </p>
+                <p>
+                    Základní program v C# je organizován do jmenných prostorů (<code>namespace</code>) a tříd (<code>class</code>). Vstupním bodem aplikace je statická metoda <code>Main()</code>:
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>Program.cs – Základní struktura aplikace</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-csharp">
+                            using System;
+                            
+                            namespace MojeAplikace
+                            {
+                                internal class Program
+                                {
+                                    static void Main(string[] args)
+                                    {
+                                        // Výpis textu do konzole bez odřádkování
+                                        Console.Write("Ahoj, ");
+                            
+                                        // Výpis textu s automatickým odřádkováním na konci
+                                        Console.WriteLine("světe!");
+                            
+                                        // Čtení řádku textu z klávesnice
+                                        Console.Write("Zadej své jméno: ");
+                                        string jmeno = Console.ReadLine();
+                            
+                                        // Interpolace řetězců (String interpolation) pomocí znaku $
+                                        Console.WriteLine($"Vítej v C#, {jmeno}!");
+                                    }
+                                }
+                            }
+                        </code>
+                    </pre>
+                </figure>
+
+                <div class="note">
+                    <p>
+                        <strong>Interpolace řetězců (<code>$"..."</code>):</strong> V C# se pro vkládání proměnných do textu běžně používá znak <code>$</code> před uvozovkami. Proměnné a výrazy se pak píší přímo do složených závorek <code>{jmeno}</code>. Je to mnohem čitelnější a rychlejší než spojování přes <code>+</code>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 2. DATOVÉ TYPY A PŘETYPOVÁNÍ (PARSING)                   -->
+            <!-- ======================================================== -->
+            <section id="datove-typy-a-parsing">
+                <h2>Proměnné, datové typy a převody (Parsing)</h2>
+                <p>
+                    V C# je každá proměnná pevně typovaná. Funkce <code>Console.ReadLine()</code> však vrací vždy textový řetězec <code>string</code>. Chceme-li s načtenou hodnotou počítat, musíme ji převést na číslo pomocí metody <code>Parse()</code>.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>datove_typy.cs – Čísla, texty a parsování</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-csharp">
+                            using System;
+                            
+                            class Program
+                            {
+                                static void Main()
+                                {
+                                    // Základní datové typy:
+                                    string text = "C# je super";     // Textový řetězec
+                                    char znak = 'A';                 // Samostatný znak
+                                    int celeCislo = 15;              // 32bitové celé číslo (-2 mld až +2 mld)
+                                    long velkeCislo = 9876543210L;   // 64bitové celé číslo
+                                    double desetinne = 12.5;         // Desetinné číslo s dvojitou přesností
+                                    float maleDesetinne = 3.14f;     // Desetinné číslo s jednoduchou přesností
+                                    bool pravdaNepravda = true;      // Logická hodnota (true / false)
+                            
+                                    // Načítání a převod čísel z klávesnice:
+                                    Console.Write("Zadej celé číslo: ");
+                                    int nacteneCislo = int.Parse(Console.ReadLine()); // nebo Int32.Parse(...)
+                            
+                                    Console.Write("Zadej desetinné číslo: ");
+                                    double nacteneDouble = double.Parse(Console.ReadLine());
+                            
+                                    Console.WriteLine($"Zadáno: int = {nacteneCislo}, double = {nacteneDouble}");
+                                }
+                            }
+                        </code>
+                    </pre>
+                </figure>
+
+                <h3>Past na celočíselné dělení</h3>
+                <p>
+                    Stejně jako v jazyce C je i v C# výsledek dělení dvou celých čísel vždy celé číslo. Pokud počítáme např. DPH, musíme dělit desetinným číslem <code>100.0</code>:
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>vypocet_dph.cs – Úloha z výuky</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-csharp">
+                            using System;
+                            
+                            class Program
+                            {
+                                static void Main()
+                                {
+                                    Console.Write("Zadej částku bez DPH: ");
+                                    int castka = int.Parse(Console.ReadLine());
+                            
+                                    Console.Write("Zadej výši DPH v % (např. 21): ");
+                                    int dphProcent = int.Parse(Console.ReadLine());
+                            
+                                    // POZOR: musíme dělit 100.0, nikoli 100!
+                                    // Zápis 21 / 100 by vrátil 0, kdežto 21 / 100.0 vrátí 0.21
+                                    double celkem = castka + (castka * (dphProcent / 100.0));
+                            
+                                    Console.WriteLine($"Částka včetně DPH činí: {celkem:0.00} Kč");
+                                }
+                            }
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 3. PODMÍNKY A ROZHODOVÁNÍ                                -->
+            <!-- ======================================================== -->
+            <section id="podminky-a-vetveni">
+                <h2>Podmínky a rozhodování (if / switch)</h2>
+                <p>
+                    Větvení programu řídí podmínky <code>if</code>, <code>else if</code> a <code>else</code>, případně konstrukce <code>switch</code> pro výběr z více konkrétních hodnot.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>podminky.cs – Větvení a porovnávání</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-csharp">
+                            using System;
+                            
+                            class Program
+                            {
+                                static void Main()
+                                {
+                                    Console.Write("Zadej kód operace (1-3): ");
+                                    int volba = int.Parse(Console.ReadLine());
+                            
+                                    // Větvení přes if-else
+                                    if (volba == 1)
+                                    {
+                                        Console.WriteLine("Zvolena operace 1: Standard");
+                                    }
+                                    else if (volba == 2)
+                                    {
+                                        Console.WriteLine("Zvolena operace 2: Expres");
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine("Zvolena operace jiná");
+                                    }
+                            
+                                    // Větvení přes switch
+                                    switch (volba)
+                                    {
+                                        case 1:
+                                            Console.WriteLine("Přepínač: varianta 1");
+                                            break;
+                                        case 2:
+                                            Console.WriteLine("Přepínač: varianta 2");
+                                            break;
+                                        default:
+                                            Console.WriteLine("Přepínač: výchozí možnost");
+                                            break;
+                                    }
+                                }
+                            }
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 4. CYKLY A ŘÍZENÍ TOKU                                   -->
+            <!-- ======================================================== -->
+            <section id="cykly-a-rizeni-toku">
+                <h2>Cykly a opakování</h2>
+                <p>
+                    C# nabízí tradiční cykly <code>for</code>, <code>while</code> a <code>do-while</code>. V cyklech lze použít <code>break</code> pro okamžité vyskočení a <code>continue</code> pro přeskočení na další iteraci.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>cykly_priklady.cs – Úlohy ze cvičení</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-csharp">
+                            using System;
+                            
+                            class Program
+                            {
+                                static void Main()
+                                {
+                                    // 1. Cyklus FOR: Čísla od 1 do 100 dělitelná 7
+                                    Console.WriteLine("Čísla dělitelná 7:");
+                                    for (int i = 1; i <= 100; i++)
+                                    {
+                                        if (i % 7 == 0)
+                                        {
+                                            Console.Write($"{i} ");
+                                        }
+                                    }
+                                    Console.WriteLine("\n");
+                            
+                                    // 2. Cyklus WHILE: Načítej čísla dokud uživatel nezadá 0, najdi maximum
+                                    int cislo = 1;
+                                    int maximum = int.MinValue; // Zaručí správnost i pro záporná čísla
+                            
+                                    while (cislo != 0)
+                                    {
+                                        Console.Write("Zadej číslo (0 = konec): ");
+                                        cislo = int.Parse(Console.ReadLine());
+                            
+                                        if (cislo > maximum && cislo != 0)
+                                        {
+                                            maximum = cislo;
+                                        }
+                                    }
+                                    Console.WriteLine($"Nejvyšší zadané číslo: {maximum}\n");
+                            
+                                    // 3. Cyklus DO-WHILE: Zadávání hesla s omezeným počtem pokusů
+                                    string spravneHeslo = "admin123";
+                                    int pokusy = 3;
+                                    string zadaneHeslo;
+                            
+                                    do
+                                    {
+                                        Console.Write($"Zadej heslo (zbývá pokusů: {pokusy}): ");
+                                        zadaneHeslo = Console.ReadLine();
+                            
+                                        if (zadaneHeslo == spravneHeslo)
+                                        {
+                                            Console.WriteLine("Přístup povolen!");
+                                            break;
+                                        }
+                                        pokusy--;
+                                        Console.WriteLine("Nesprávné heslo.");
+                                    } while (pokusy > 0);
+                                }
+                            }
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 5. JEDNOROZMĚRNÁ POLE                                    -->
+            <!-- ======================================================== -->
+            <section id="pole">
+                <h2>Pole (Arrays)</h2>
+                <p>
+                    Pole v C# je referenční typ s pevnou velikostí alokovanou operátorem <code>new</code>. Prvky se indexují od <code>0</code> do <code>Length - 1</code>.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>krokomer.cs – Školní úloha: statistika kroků za týden</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-csharp">
+                            using System;
+                            
+                            class Program
+                            {
+                                static void Main()
+                                {
+                                    int[] kroky = new int[7];
+                                    int celkemKroku = 0;
+                                    int minKroku = int.MaxValue;
+                                    int denMinima = 0;
+                            
+                                    for (int i = 0; i < 7; i++)
+                                    {
+                                        string nazevDne = VratNazevDne(i);
+                                        Console.Write($"Zadej počet kroků pro {nazevDne}: ");
+                                        kroky[i] = int.Parse(Console.ReadLine());
+                            
+                                        celkemKroku += kroky[i];
+                            
+                                        if (kroky[i] < minKroku)
+                                        {
+                                            minKroku = kroky[i];
+                                            denMinima = i;
+                                        }
+                                    }
+                            
+                                    Console.WriteLine($"\nCelkem jste ušli: {celkemKroku} kroků.");
+                                    Console.WriteLine($"Nejméně kroků bylo v {VratNazevDne(denMinima)}: {minKroku} kroků.");
+                                }
+                            
+                                // Pomocná metoda pro převod čísla dne (0-6) na text
+                                static string VratNazevDne(int den)
+                                {
+                                    switch (den)
+                                    {
+                                        case 0: return "pondělí";
+                                        case 1: return "úterý";
+                                        case 2: return "středa";
+                                        case 3: return "čtvrtek";
+                                        case 4: return "pátek";
+                                        case 5: return "sobota";
+                                        case 6: return "neděle";
+                                        default: return "neznámý den";
+                                    }
+                                }
+                            }
+                        </code>
+                    </pre>
+                </figure>
+
+                <h3>Hlasovací systém pro volby</h3>
+                <p>
+                    Volební simulace ze cvičení: uživatelé zadávají čísla kandidátů 1&ndash;10, ukončení zadáním <code>-1</code>. Hlasy se ukládají do pole <code>kandidati[10]</code>:
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>volby.cs – Sčítání hlasů pro kandidáty</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-csharp">
+                            using System;
+                            
+                            class Program
+                            {
+                                static void Main()
+                                {
+                                    int[] kandidati = new int[10];
+                                    int volba = 0;
+                            
+                                    do
+                                    {
+                                        Console.Write("Zadej číslo kandidáta (1-10) nebo -1 pro konec: ");
+                                        volba = int.Parse(Console.ReadLine());
+                            
+                                        if (volba >= 1 && volba <= 10)
+                                        {
+                                            kandidati[volba - 1]++; // Inkrementace hlasu na indexu 0-9
+                                        }
+                                    } while (volba > 0);
+                            
+                                    Console.WriteLine("\n=== Výsledky voleb ===");
+                                    for (int i = 0; i < 10; i++)
+                                    {
+                                        Console.WriteLine($"Kandidát {i + 1}: {kandidati[i]} hlasů");
+                                    }
+                                }
+                            }
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 6. METODY A MODULARITA                                   -->
+            <!-- ======================================================== -->
+            <section id="metody">
+                <h2>Metody (Funkce)</h2>
+                <p>
+                    Metody sdružují kód do opakovaně použitelných bloků. V konzolových aplikacích v <code>Program.cs</code> bývají deklarovány jako <code>static</code>:
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>metody.cs – Deklarace a volání metod</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-csharp">
+                            using System;
+                            
+                            class Program
+                            {
+                                // Metoda vracející součet dvou celých čísel
+                                static int SectiCisla(int a, int b)
+                                {
+                                    return a + b;
+                                }
+                            
+                                // Metoda typu void (pouze provede akci, nic nevrací)
+                                static void VypisPozdrav(string jmeno, int vek)
+                                {
+                                    Console.WriteLine($"Ahoj {jmeno}, je ti {vek} let.");
+                                }
+                            
+                                static void Main()
+                                {
+                                    int vysledek = SectiCisla(15, 27);
+                                    Console.WriteLine($"Výsledek sčítání: {vysledek}");
+                            
+                                    VypisPozdrav("Tadeáš", 19);
+                                }
+                            }
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 7. OBJEKTOVÉ PROGRAMOVÁNÍ (OOP)                          -->
+            <!-- ======================================================== -->
+            <section id="objektove-programovani-oop">
+                <h2>Objektově orientované programování (OOP)</h2>
+                <p>
+                    V C# tvoří základ objektového paradigmatu <strong>třídy (class)</strong> jako vzory a <strong>objekty (instance)</strong> vytvářené operátorem <code>new</code>.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>Vehicle.cs – Třída s atributy a konstruktorem</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-csharp">
+                            using System;
+                            
+                            public class Vehicle
+                            {
+                                // Veřejné atributy (fields)
+                                public int Year;
+                                public string Manufacturer;
+                                public string Model;
+                                public string Color;
+                                public string Description;
+                            
+                                // Konstruktor: volá se při vytvoření objektu přes "new Vehicle(...)"
+                                public Vehicle(int year, string manufacturer, string model)
+                                {
+                                    this.Year = year;
+                                    this.Manufacturer = manufacturer;
+                                    this.Model = model;
+                                    Console.WriteLine($"Vozidlo {manufacturer} {model} bylo úspěšně vytvořeno!");
+                                }
+                            
+                                // Metoda objektu
+                                public void VypisInfo()
+                                {
+                                    Console.WriteLine($"Auto: {Manufacturer} {Model} (rok {Year}), barva: {Color ?? "neuvedena"}");
+                                }
+                            }
+                        </code>
+                    </pre>
+                </figure>
+
+                <p>
+                    Použití třídy v hlavním programu a práce s polem objektů (garáž):
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>Program.cs – Vytváření instancí a pole objektů</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-csharp">
+                            using System;
+                            
+                            class Program
+                            {
+                                static void Main()
+                                {
+                                    // Vytvoření jedné instance
+                                    Vehicle skodovka = new Vehicle(2020, "Škoda", "Octavia");
+                                    skodovka.Color = "Modrá metalíza";
+                                    skodovka.VypisInfo();
+                            
+                                    // Pole objektů – reprezentace garáže pro 3 auta
+                                    Vehicle[] garaz = new Vehicle[3];
+                                    garaz[0] = new Vehicle(2018, "Volkswagen", "Golf");
+                                    garaz[1] = new Vehicle(2021, "Seat", "Leon");
+                                    garaz[2] = new Vehicle(2015, "Škoda", "Fabia");
+                            
+                                    Console.WriteLine("\nAuta v garáži:");
+                                    for (int i = 0; i < garaz.Length; i++)
+                                    {
+                                        Console.WriteLine($"{i + 1}. {garaz[i].Manufacturer} {garaz[i].Model}");
+                                    }
+                                }
+                            }
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 8. HODNOTOVÉ VS. REFERENČNÍ TYPY                         -->
+            <!-- ======================================================== -->
+            <section id="hodnotove-vs-referencni-typy">
+                <h2>Hodnotové vs. referenční datové typy</h2>
+                <p>
+                    Jedno z nejdůležitějších témat z hodin programování: jak C# pracuje s pamětí a proměnnými:
+                </p>
+                <ul>
+                    <li>
+                        <strong>Hodnotové typy (Value types):</strong> <code>int</code>, <code>double</code>, <code>bool</code>, <code>struct</code>. Ukládají se na zásobník (<em>Stack</em>). Při přiřazení <code>int b = a;</code> vzniká nezávislá kopie hodnoty.
+                    </li>
+                    <li>
+                        <strong>Referenční typy (Reference types):</strong> třídy (<code>class</code>), objekty, pole. Samotná data leží na haldě (<em>Heap</em>) a proměnná obsahuje pouze <strong>paměťovou referenci (ukazatel)</strong>.
+                    </li>
+                </ul>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>reference_demo.cs – Rozdíl mezi kopií a odkazem</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-csharp">
+                            using System;
+                            
+                            class Program
+                            {
+                                static void Main()
+                                {
+                                    // 1. Hodnotová proměnná (int) – kopíruje hodnotu:
+                                    int a = 1;
+                                    int b = a;  // b získá kopii hodnoty 1
+                                    a = 5;      // Změna 'a' neovlivní 'b'
+                                    Console.WriteLine($"a = {a}, b = {b}"); // a = 5, b = 1
+                            
+                                    // 2. Referenční proměnná (objekt) – kopíruje referenci:
+                                    Vehicle auto1 = new Vehicle(2000, "Škoda", "Octavia");
+                                    Vehicle auto2 = auto1; // auto2 nyní ukazuje na STEJNÉ auto v paměti!
+                            
+                                    auto2.Manufacturer = "Seat"; // Změna přes auto2 se projeví i v auto1!
+                                    Console.WriteLine($"Výrobce auto1: {auto1.Manufacturer}"); // Vypíše: Seat
+                            
+                                    // 3. Porovnání operátorem ==:
+                                    Vehicle autoA = new Vehicle(2000, "Škoda", "Octavia");
+                                    Vehicle autoB = new Vehicle(2000, "Škoda", "Octavia");
+                            
+                                    // Porovnávají se paměťové adresy, nikoli vnitřní data!
+                                    if (autoA == autoB)
+                                    {
+                                        Console.WriteLine("Auta jsou shodná");
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine("Auta jsou NESHODNÁ (různé instance na haldě)"); // Vypíše se toto!
+                                    }
+                                }
+                            }
+                        </code>
+                    </pre>
+                </figure>
+
+                <div class="note">
+                    <p>
+                        <strong>Klíčový postřeh:</strong> Dva objekty vytvořené přes <code>new</code> mají vždy rozdílnou paměťovou adresu. Výraz <code>autoA == autoB</code> vrátí <code>false</code>, i když mají všechny jejich atributy identické hodnoty.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 9. PROJEKT: CONSOLE MINING GAME                          -->
+            <!-- ======================================================== -->
+            <section id="projekt-console-mining">
+                <h2>Projekt: Console Mining Game</h2>
+                <p>
+                    Ukázkový projekt z hodin PRG demonstrující interaktivní konzolovou hru: práce s časem (<code>DateTime</code>), plynulé překreslování obrazovky přes <code>Console.SetCursorPosition</code>, neblokující čtení kláves <code>Console.KeyAvailable</code> a generátor náhodných čísel <code>Random</code>.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>MiningGame.cs – Úryvek herní smyčky a těžby</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-csharp">
+                            using System;
+                            using System.Threading;
+                            
+                            class MiningGame
+                            {
+                                static int wood = 0, stone = 0, coal = 0, iron = 0, gold = 0, diamond = 0;
+                                static int pickaxeLevel = 1, axeLevel = 1;
+                                static double cooldown = 1.0;
+                                static DateTime lastMine = DateTime.MinValue;
+                                static Random rng = new Random();
+                            
+                                static void Main()
+                                {
+                                    Console.CursorVisible = false;
+                                    bool running = true;
+                            
+                                    while (running)
+                                    {
+                                        DrawScreen();
+                            
+                                        if (Console.KeyAvailable)
+                                        {
+                                            var key = Console.ReadKey(true);
+                                            switch (key.Key)
+                                            {
+                                                |                       case ConsoleKey.Spacebar:
+                                                    |                       Mine();
+                                                    |                       break;
+                                                |                       case ConsoleKey.D1:
+                                                    |                       UpgradePickaxe();
+                                                    |                       break;
+                                                |                       case ConsoleKey.Escape:
+                                                    |                       running = false;
+                                                    |                       break;
+                                            }
+                                        }
+                                        Thread.Sleep(20);
+                                    }
+                                }
+                            
+                                static void Mine()
+                                {
+                                    if ((DateTime.Now - lastMine).TotalSeconds < cooldown) return;
+                                    lastMine = DateTime.Now;
+                            
+                                    wood += axeLevel;
+                                    if (rng.NextDouble() < 0.75) stone += pickaxeLevel;
+                                    if (rng.NextDouble() < 0.20) iron += pickaxeLevel;
+                                    if (rng.NextDouble() < 0.05) diamond += pickaxeLevel;
+                                }
+                            
+                                static void UpgradePickaxe()
+                                {
+                                    int ironCost = pickaxeLevel * 20;
+                                    int woodCost = pickaxeLevel * 10;
+                                    if (iron >= ironCost && wood >= woodCost)
+                                    {
+                                        iron -= ironCost;
+                                        wood -= woodCost;
+                                        pickaxeLevel++;
+                                    }
+                                }
+                            
+                                static void DrawScreen()
+                                {
+                                    Console.SetCursorPosition(0, 0);
+                                    Console.WriteLine("╔════════════════════════════╗");
+                                    Console.WriteLine("║       Console Mining       ║");
+                                    Console.WriteLine("╚════════════════════════════╝");
+                                    Console.WriteLine($"Wood: {wood,-8} Stone: {stone,-8} Iron: {iron}");
+                                    Console.WriteLine($"Pickaxe: Lv.{pickaxeLevel}  Axe: Lv.{axeLevel}");
+                                    Console.WriteLine("\n[MEZERNÍK = Těžba | 1 = Upgrade | ESC = Konec]");
+                                }
+                            }
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 10. TIPY A ČASTÉ CHYBY V C#                              -->
+            <!-- ======================================================== -->
+            <section id="tipy-a-caste-chyby">
+                <h2>Tipy a časté chyby v C#</h2>
+                <p>
+                    Při vývoji v C# a Visual Studiu se často setkáváme s těmito situacemi:
+                </p>
+
+                <div class="note">
+                    <p>
+                        <strong>1. Výjimka <code>FormatException</code> při <code>int.Parse</code>:</strong><br>
+                        Pokud uživatel na dotaz na číslo zadá písmena nebo prázdný řádek, <code>int.Parse()</code> způsobí pád aplikace. V produkčním kódu je bezpečnější používat metodu <code>int.TryParse(input, out int cislo)</code>, která vrátí <code>false</code> místo pádu.
+                    </p>
+                </div>
+
+                <div class="note">
+                    <p>
+                        <strong>2. NullReferenceException:</strong><br>
+                        Nastane při pokusu o přístup k atributu nebo metodě objektu, který nebyl inicializován operátorem <code>new</code> (např. <code>Vehicle auto = null; auto.VypisInfo();</code>).
+                    </p>
+                </div>
+
+                <div class="note">
+                    <p>
+                        <strong>3. Konstruktory a klíčové slovo <code>this</code>:</strong><br>
+                        Když se název parametru konstruktoru shoduje s názvem členské proměnné (např. <code>year</code>), zápis <code>this.Year = year;</code> jednoznačně odlišuje proměnnou třídy od lokálního parametru metody.
+                    </p>
+                </div>
+            </section>
+
+            <footer>
+                <p>Created by <span class="person">Tadeáš Vosyka</span>.</p>
+                <p>&copy; 2026 — Všechna práva vyhrazena.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- PrismJS pro lokální zvýraznění syntaxe -->
     <script src="../../utils/prism.js"></script>
     <script src="../../utils/typography.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const nonactiveLinks = document.querySelectorAll('.sidebar a.nonactive');
-        
-            nonactiveLinks.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
+        (function () {
+            var root = document.documentElement;
+
+            /* --- Přepínač motivu (Dark / Light) --- */
+            var label = document.getElementById('theme-label');
+            function syncLabel() {
+                if (label) {
+                    label.textContent = root.dataset.theme === 'dark' ? 'Světlý režim' : 'Tmavý režim';
+                }
+            }
+            syncLabel();
+
+            var toggleBtn = document.getElementById('theme-toggle');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', function () {
+                    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                    root.dataset.theme = next;
+                    try { localStorage.setItem('theme', next); } catch (e) {}
+                    syncLabel();
+                });
+            }
+
+            /* --- Generování navigace TOC z <section id> + <h2> --- */
+            var toc = document.getElementById('toc');
+            var sections = document.querySelectorAll('.content section[id]');
+            sections.forEach(function (s) {
+                var h2 = s.querySelector('h2');
+                if (h2) {
+                    var a = document.createElement('a');
+                    a.href = '#' + s.id;
+                    a.textContent = h2.textContent;
+                    toc.appendChild(a);
+                }
+            });
+
+            /* --- Zvýraznění aktivní sekce v TOC při posouvání --- */
+            var links = toc.querySelectorAll('a');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    links.forEach(function (l) {
+                        l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+                    });
+                });
+            }, { rootMargin: '-15% 0px -75% 0px' });
+            sections.forEach(function (s) { io.observe(s); });
+
+            /* --- Kopírování kódu do schránky --- */
+            document.querySelectorAll('.copy').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var figure = btn.closest('.code');
+                    if (!figure) return;
+                    var codeElem = figure.querySelector('code');
+                    if (!codeElem) return;
+                    var text = codeElem.textContent;
+
+                    navigator.clipboard.writeText(text).then(function () {
+                        var origText = btn.textContent;
+                        btn.textContent = 'Zkopírováno';
+                        btn.classList.add('done');
+                        setTimeout(function () {
+                            btn.textContent = origText;
+                            btn.classList.remove('done');
+                        }, 1600);
+                    }).catch(function() {
+                        btn.textContent = 'Chyba';
+                    });
                 });
             });
-        });
+
+            /* --- Mobilní otevírání bočního menu --- */
+            var body = document.body;
+            var menuBtn = document.getElementById('menu-btn');
+            if (menuBtn) {
+                menuBtn.addEventListener('click', function () {
+                    body.classList.toggle('menu-open');
+                });
+            }
+            if (toc) {
+                toc.addEventListener('click', function () {
+                    body.classList.remove('menu-open');
+                });
+            }
+        })();
     </script>
 </body>
 </html>

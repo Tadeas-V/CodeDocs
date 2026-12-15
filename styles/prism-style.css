@@ -1,41 +1,52 @@
+@import url(./primary-style.css);
+
+:root {
+    --brand:     #4cd734;
+    --accent:    #dab75f;
+    --on-brand:  #14161b;
+}
+
+/* Ponechat zobrazení toolbaru pro ukázky pluginů na této stránce */
+div.code-toolbar > .toolbar {
+    display: flex !important;
+}
+
 .plug {
-    font-weight: bold;
-    position: relative;
-    user-select: none;
-    left: 60px;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-weight: 600;
+    margin: .5rem 0 1rem;
+    padding: .25rem .75rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: .9rem;
 }
 
-.plug:hover {
-    background-color: transparent;
-}
-
-.plug::after {
-    content: "Plugin: ";
-    color: #7fffd4; /* aquamarine */
-    position: absolute;
-    left: -60px;
+.plug::before {
+    content: "🔌 Plugin: ";
+    color: var(--brand-ink);
 }
 
 .plug a {
     text-decoration: none;
-    color: #38bdf8;
+    color: var(--brand-ink);
 }
 
 .plug a:hover {
-    text-decoration: underline solid;
+    text-decoration: underline;
 }
 
 .out {
-    color: #96e37f;
-    font-weight: bold;
-    position: relative;
-    user-select: none;
-    left: 20px;
+    display: inline-block;
+    color: var(--brand-ink);
+    font-weight: 600;
+    margin: 1rem 0 .4rem;
+    font-size: .95rem;
 }
 
-.out::after {
-    content: "🧩";
-    color: #7fffd4; /* aquamarine */
-    position: absolute;
-    left: -25px;
+.out::before {
+    content: "🧩 ";
+    margin-right: .2rem;
 }

@@ -1,67 +1,865 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeDocs/C</title>
-  
-    <link rel="stylesheet" href="../../styles/style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeDocs - C</title>
+
+    <script>
+    /* Nastaví motiv před vykreslením (bez bliknutí): uložená volba, jinak systémová */
+    (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+    })();
+    </script>
+
     <link rel="stylesheet" href="../../styles/prism.css">
+    <link rel="stylesheet" href="../../styles/pages/c.css">
 </head>
 <body>
-
-<!--===========================================
-=                 Boční panel                 =
-============================================-->
-
-    <aside class="sidebar">
-        <div class="logo">
-            <h1>
-                <a href="../../index.html">
-                    📖 CodeDocs
-                </a>
-            </h1>
+    <aside class="sidebar" id="sidebar">
+        <p class="site-name"><a href="../../index.html">CodeDocs</a></p>
+        <p class="site-sub">Jazyk C</p>
+        
+        <div class="site-go-back">
+            <a href="../../cards.html">Zpět na CodeCards</a>
         </div>
 
-        <nav class="menu">
-            <div class="menu-section">
-                <h3>PlaceHolder</h3>
-                
-                <ul>
-                    <li><a href="./sublink" class="nonactive">SubLink</a></li>
-                </ul>
-            </div>
-        </nav>
+        <nav class="toc" id="toc" aria-label="Obsah"></nav>
+
+        <button class="theme-toggle" id="theme-toggle" type="button">
+            <span id="theme-label">Tmavý režim</span><span class="swatch" aria-hidden="true"></span>
+        </button>
     </aside>
-    
-<!--============================================
-=               Hlavní struktura               =
-=============================================-->
 
-    <main class="content">
-        <h1>Header 1</h1>
-        
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere esse cupiditate, corrupti veniam, quam possimus soluta officiis asperiores harum deleniti similique aspernatur officia ex. Sint, assumenda laudantium! Molestiae, assumenda.</p>
-        
-<!-------------------  Footer  -------------------->
-        <footer>
-            <p>Created by <i>Tadeáš Vosyka</i>.</p>
-            <p>&copy; 2026 — Všechna práva vyhrazena.</p>
-        </footer>
-    </main>
+    <div class="main">
+        <div class="topbar">
+            <button type="button" id="menu-btn" aria-controls="sidebar">Menu</button>
+            <span>Jazyk C &ndash; CodeDocs</span>
+        </div>
+        <div class="stripe"></div>
 
+        <main class="content">
+            <header class="hero">
+                <h1>Jazyk C</h1>
+                <p>
+                    Kompletní průvodce základním systémovým jazykem, pravidly syntaxe a praktickými příklady ze cvičení programování ve 3. ročníku.
+                </p>
+            </header>
+
+            <!-- ======================================================== -->
+            <!-- 1. ÚVOD A STRUKTURA PROGRAMU                             -->
+            <!-- ======================================================== -->
+            <section id="uvod-a-struktura-programu">
+                <h2>Úvod a struktura programu</h2>
+                <p>
+                    Jazyk <strong>C</strong> je kompilovaný, nízkoúrovňový a vysoce efektivní procedurální programovací jazyk. Tvoří základ operačních systémů, vestavěných systémů i mnoha moderních jazyků (C++, C#, Java).
+                </p>
+                <p>
+                    Každý spustitelný program v C musí obsahovat hlavní funkci <code>main()</code>, která představuje vstupní bod programu. Příkazy se ukončují středníkem <code>;</code> a kód se člení do bloků pomocí složených závorek <code>{ }</code>.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>zaklad.c – Minimální kostra programu s češtinou</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-c">
+                            #include &lt;stdio.h&gt;   // Knihovna pro standardní vstup a výstup (printf, scanf)
+                            #include &lt;locale.h&gt;  // Knihovna pro nastavení lokalizace (diakritika)
+                            
+                            int main()
+                            {
+                                // Nastavení kódování konzole na lokální prostředí (čeština a háčky/čárky)
+                                setlocale(LC_ALL, "");
+
+                                printf("Ahoj, světe!\n");
+
+                                getchar(); // Pozastaví okno před ukončením programu
+                                return 0;  // 0 značí úspěšné ukončení programu
+                            }
+                        </code>
+                    </pre>
+                </figure>
+
+                <div class="note">
+                    <p>
+                        <strong>Důležitý postřeh z výuky:</strong> Ve Windows a Visual Studiu je klíčové zavolat <code>setlocale(LC_ALL, "");</code> hned na začátku funkce <code>main()</code>. Bez toho se české znaky v terminálu zobrazí zkomoleně. Funkce <code>getchar();</code> na konci zabrání okamžitému zavření okna konzole po doběhnutí výpočtů.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 2. PROMĚNNÉ A DATOVÉ TYPY                                -->
+            <!-- ======================================================== -->
+            <section id="promenne-a-datove-typy">
+                <h2>Proměnné a datové typy</h2>
+                <p>
+                    V jazyce C je proměnná pojmenované místo v paměti určitého typu. Každou proměnnou musíme před jejím použitím <strong>deklarovat</strong> (určit její datový typ) a ideálně také <strong>inicializovat</strong> (přiřadit jí výchozí hodnotu).
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>datove_typy.c – Ukázka deklarace základních typů</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-c">
+                            #include &lt;stdio.h&gt;
+                            #include &lt;locale.h&gt;
+                            
+                            int main()
+                            {
+                                setlocale(LC_ALL, "");
+
+                                int celeCislo = 42;                 // Celé číslo (formát %d)
+                                float desetinneCislo = 3.14f;       // Desetinné číslo s běžnou přesností (%f)
+                                double presneCislo = 2.718281828;   // Desetinné číslo s dvojitou přesností (%lf)
+                                char znak = 'A';                    // Samostatný znak v jednoduchých uvozovkách (%c)
+                                
+                                printf("Celé číslo: %d\n", celeCislo);
+                                printf("Desetinné číslo: %f (zaokrouhleno: %.2f)\n", desetinneCislo, desetinneCislo);
+                                printf("Větší přesnost: %.8lf\n", presneCislo);
+                                printf("Znak: %c (ASCII kód: %d)\n", znak, znak);
+
+                                // Operátor & vrací adresu proměnné v paměti RAM
+                                printf("Paměťová adresa proměnné celeCislo: %p\n", (void*)&celeCislo);
+
+                                return 0;
+                            }
+                        </code>
+                    </pre>
+                </figure>
+
+                <h3>Názvové konvence (Naming Conventions)</h3>
+                <ul>
+                    <li><code>camelCase</code> &ndash; první slovo malé, další velká (např. <code>delkaStrany</code>, <code>pocetZnamek</code>). Standard pro lokální proměnné.</li>
+                    <li><code>PascalCase</code> &ndash; každé slovo začíná velkým písmenem (např. <code>VypocetObsahu</code>). Běžné u struktur či funkcí.</li>
+                    <li><code>snake_case</code> &ndash; slova oddělená podtržítkem (např. <code>max_hodnota</code>, <code>kategorie_zbozi</code>). Časté v čistém C a systémových knihovnách.</li>
+                </ul>
+
+                <div class="note">
+                    <p>
+                        <strong>Adresní operátor <code>&amp;</code>:</strong> Když před název proměnné napíšeme <code>&amp;</code> (např. <code>&amp;celeCislo</code>), nezískáme hodnotu uvnitř proměnné, nýbrž její <em>paměťovou adresu</em>. To je zásadní pro načítání dat přes <code>scanf</code>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 3. VSTUP A VÝSTUP (PRINTF & SCANF)                       -->
+            <!-- ======================================================== -->
+            <section id="vstup-a-vystup">
+                <h2>Vstup a výstup (I/O)</h2>
+                <p>
+                    Pro komunikaci s uživatelem se v C standardně používá funkce <code>printf()</code> pro formátovaný výstup a <code>scanf_s()</code> (či <code>scanf()</code>) pro formátovaný vstup z klávesnice.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>vstup_vystup.c – Načítání hodnot od uživatele</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-c">
+                            #include &lt;stdio.h&gt;
+                            #include &lt;locale.h&gt;
+                            
+                            int main()
+                            {
+                                setlocale(LC_ALL, "");
+                            
+                                int a, b;
+                                printf("Zadej dvě celá čísla oddělená mezerou: ");
+                                // scanf_s vyžaduje adresu & proměnných, kam má hodnoty zapsat
+                                scanf_s("%d %d", &a, &b);
+                            
+                                int soucet = a + b;
+                                printf("Součet čísel %d a %d je: %d\n", a, b, soucet);
+                            
+                                // Načtení znaku
+                                char volba;
+                                printf("Chceš pokračovat? (A/N): ");
+                                // Mezera před %c ignoruje předchozí odřádkování (Enter) v bufferu
+                                scanf_s(" %c", &volba, 1);
+                                printf("Zvolil jsi: %c\n", volba);
+                            
+                                return 0;
+                            }
+                        </code>
+                    </pre>
+                </figure>
+
+                <h3>Přehled formátovacích specifikátorů</h3>
+                <ul>
+                    <li><code>%d</code> nebo <code>%i</code> &ndash; celé číslo (<code>int</code>) se znaménkem</li>
+                    <li><code>%f</code> &ndash; desetinné číslo (<code>float</code>), lze zaokrouhlit např. <code>%.2f</code> na 2 místa</li>
+                    <li><code>%lf</code> &ndash; desetinné číslo s dvojitou přesností (<code>double</code>)</li>
+                    <li><code>%c</code> &ndash; jeden znak (<code>char</code>)</li>
+                    <li><code>%s</code> &ndash; textový řetězec (pole znaků)</li>
+                    <li><code>%p</code> &ndash; ukazatel / paměťová adresa</li>
+                    <li><code>\n</code> &ndash; odřádkování na nový řádek; <code>\t</code> &ndash; horizontální tabulátor</li>
+                </ul>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 4. OPERÁTORY A MATEMATIKA                                -->
+            <!-- ======================================================== -->
+            <section id="operatory-a-matematika">
+                <h2>Operátory a matematika</h2>
+                <p>
+                    V jazyce C máme k dispozici aritmetické operátory pro sčítání (<code>+</code>), odčítání (<code>-</code>), násobení (<code>*</code>), dělení (<code>/</code>) a zbytek po celočíselném dělení tzv. modulo (<code>%</code>).
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>kalkulacka.c – Celočíselné dělení a přetypování</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-c">
+                            #include &lt;stdio.h&gt;
+                            #include &lt;locale.h&gt;
+                            
+                            int main()
+                            {
+                                setlocale(LC_ALL, "");
+                            
+                                int a = 7;
+                                int b = 2;
+                            
+                                int soucet    = a + b;           // 9
+                                int rozdil    = a - b;           // 5
+                                int soucin    = a * b;           // 14
+                                int celoDeleni = a / b;          // 3 (desetinná část je oříznuta!)
+                                int zbytek    = a % b;           // 1 (7 % 2 = zbytek 1)
+                            
+                                // Přetypování jednoho z operandů na float pro reálné dělení:
+                                float realneDeleni = a / (float)b; // 3.50
+                            
+                                printf("Celočíselné dělení 7 / 2 = %d\n", celoDeleni);
+                                printf("Zbytek (modulo)    7 %% 2 = %d\n", zbytek);
+                                printf("Reálné dělení      7 / 2 = %.2f\n", realneDeleni);
+                            
+                                return 0;
+                            }
+                        </code>
+                    </pre>
+                </figure>
+
+                <div class="note">
+                    <p>
+                        <strong>Pozor na celočíselné dělení:</strong> Pokud dělíme dvě celá čísla (např. <code>5 / 2</code>), výsledek je vždy celé číslo <code>2</code>. Pokud chceme výsledek <code>2.5</code>, musíme alespoň jedno z čísel explicitně přetypovat: <code>(float)a / b</code> nebo použít desetinnou konstantu <code>5.0 / 2</code>.
+                    </p>
+                </div>
+
+                <h3>Inkrementace a zkrácený zápis</h3>
+                <ul>
+                    <li><code>i++</code> &ndash; post-inkrementace (použije hodnotu a následně přičte 1)</li>
+                    <li><code>++i</code> &ndash; pre-inkrementace (nejprve přičte 1 a pak vrátí novou hodnotu)</li>
+                    <li><code>a += 5</code> &ndash; ekvivalent zápisu <code>a = a + 5</code></li>
+                    <li><code>a -= 2</code>, <code>a *= 3</code>, <code>a /= 4</code> &ndash; zkrácené operátory přiřazení</li>
+                </ul>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 5. PODMÍNKY A VĚTVENÍ                                    -->
+            <!-- ======================================================== -->
+            <section id="podminky-a-vetveni">
+                <h2>Podmínky a větvení</h2>
+                <p>
+                    Řízení toku programu podle podmínek umožňují konstrukce <code>if</code>, <code>else if</code> a <code>else</code>, případně přepínač <code>switch</code> pro výběr z mnoha celočíselných variant.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>interval.c – Relační a logické operátory v podmínkách</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-c">
+                            #include &lt;stdio.h&gt;
+                            #include &lt;locale.h&gt;
+                            
+                            int main()
+                            {
+                                setlocale(LC_ALL, "");
+                            
+                                int cislo;
+                                int min = 10, max = 20;
+                            
+                                printf("Zadej číslo k otestování intervalu <%d; %d>: ", min, max);
+                                scanf_s("%d", &cislo);
+                            
+                                // Logický operátor && (AND) vyžaduje splnění obou podmínek současně
+                                if (cislo >= min && cislo <= max)
+                                {
+                                    printf("Číslo %d leží V intervalu <%d; %d>.\n", cislo, min, max);
+                                }
+                                else if (cislo < min)
+                                {
+                                    printf("Číslo %d leží POD intervalem.\n", cislo);
+                                }
+                                else
+                                {
+                                    printf("Číslo %d leží NAD intervalem.\n", cislo);
+                                }
+                            
+                                return 0;
+                            }
+                        </code>
+                    </pre>
+                </figure>
+
+                <h3>Logické a relační operátory</h3>
+                <ul>
+                    <li><code>==</code> &ndash; rovnost (pozor na záměnu s přiřazením <code>=</code>!)</li>
+                    <li><code>!=</code> &ndash; nerovnost</li>
+                    <li><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code> &ndash; porovnání velikosti</li>
+                    <li><code>&amp;&amp;</code> &ndash; logické A (AND): platí, pokud jsou pravdivé obě strany</li>
+                    <li><code>||</code> &ndash; logické NEBO (OR): platí, pokud je pravdivá alespoň jedna strana</li>
+                    <li><code>!</code> &ndash; negace (NOT): obrací pravdivostní hodnotu</li>
+                </ul>
+
+                <h3>Kvadratická rovnice ze cvičení PRG</h3>
+                <p>
+                    Klasická školní úloha na větvení: řešení rovnice $ax^2 + bx + c = 0$ pomocí diskriminantu $D = b^2 - 4ac$.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>kvadraticka_rovnice.c – Výpočet kořenů rovnice</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-c">
+                            #include &lt;stdio.h&gt;
+                            #include &lt;locale.h&gt;
+                            #include &lt;math.h&gt; // Pro odmocninu sqrt()
+                            
+                            int main()
+                            {
+                                setlocale(LC_ALL, "");
+                            
+                                float a, b, c;
+                                printf("Zadejte koeficienty a, b, c oddělené mezerou: ");
+                                scanf_s("%f %f %f", &a, &b, &c);
+                            
+                                if (a == 0.0f)
+                                {
+                                    printf("Není kvadratická rovnice (a = 0).\n");
+                                    return 1;
+                                }
+                            
+                                float D = (b * b) - (4.0f * a * c);
+                                printf("Diskriminant D = %.2f\n", D);
+                            
+                                if (D > 0)
+                                {
+                                    float x1 = (-b + sqrt(D)) / (2.0f * a);
+                                    float x2 = (-b - sqrt(D)) / (2.0f * a);
+                                    printf("Rovnice má 2 reálné kořeny: x1 = %.2f, x2 = %.2f\n", x1, x2);
+                                }
+                                else if (D == 0)
+                                {
+                                    float x = -b / (2.0f * a);
+                                    printf("Rovnice má 1 dvojnásobný kořen: x = %.2f\n", x);
+                                }
+                                else
+                                {
+                                    printf("Diskriminant je záporný. Rovnice nemá řešení v oboru reálných čísel.\n");
+                                }
+                            
+                                return 0;
+                            }
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 6. CYKLY A ŘÍZENÍ TOKU                                   -->
+            <!-- ======================================================== -->
+            <section id="cykly-a-opakovani">
+                <h2>Cykly a opakování</h2>
+                <p>
+                    Cykly slouží k opakovanému provádění bloku kódu. Jazyk C nabízí tři základní konstrukce cyklů:
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>cykly.c – Porovnání for, while a do-while</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-c">
+                            #include &lt;stdio.h&gt;
+                            #include &lt;locale.h&gt;
+                            
+                            int main()
+                            {
+                                setlocale(LC_ALL, "");
+                            
+                                // 1) Cyklus FOR: používáme, když známe předem počet opakování
+                                printf("--- Cyklus FOR (0 až 4) ---\n");
+                                for (int i = 0; i < 5; i++)
+                                {
+                                    printf("Index i = %d\n", i);
+                                }
+                            
+                                // 2) Cyklus WHILE: testuje podmínku na začátku (může proběhnout 0-krát)
+                                printf("\n--- Cyklus WHILE (odpočítávání) ---\n");
+                                int odpocet = 3;
+                                while (odpocet > 0)
+                                {
+                                    printf("%d... ", odpocet);
+                                    odpocet--;
+                                }
+                                printf("Start!\n");
+                            
+                                // 3) Cyklus DO-WHILE: testuje podmínku na konci (proběhne VŽDY alespoň jednou)
+                                printf("\n--- Cyklus DO-WHILE ---\n");
+                                int cislo;
+                                do {
+                                    printf("Zadej kladné číslo (nebo 0 pro konec): ");
+                                    scanf_s("%d", &cislo);
+                                } while (cislo != 0);
+                            
+                                return 0;
+                            }
+                        </code>
+                    </pre>
+                </figure>
+
+                <h3>Úloha z hodin: Výpočet průměru známek</h3>
+                <p>
+                    Program se uživatele nejprve zeptá na celkový počet známek a následně v cyklu načítá jednotlivé známky a počítá průměr.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>prumer_znamek.c – Praktický příklad z hodiny</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-c">
+                            #include &lt;stdio.h&gt;
+                            #include &lt;locale.h&gt;
+                            
+                            int main()
+                            {
+                                setlocale(LC_ALL, "");
+                            
+                                int pocet;
+                                printf("Zadej počet známek: ");
+                                scanf_s("%d", &pocet);
+                            
+                                if (pocet <= 0)
+                                {
+                                    printf("Neplatný počet známek.\n");
+                                    return 1;
+                                }
+                            
+                                int soucet = 0;
+                                for (int i = 1; i <= pocet; i++)
+                                {
+                                    int znamka;
+                                    printf("Zadej %d. známku (1-5): ", i);
+                                    scanf_s("%d", &znamka);
+                                    soucet += znamka;
+                                }
+                            
+                                float prumer = soucet / (float)pocet;
+                                printf("\nCelkový součet: %d\n", soucet);
+                                printf("Průměrná známka: %.2f\n", prumer);
+                            
+                                return 0;
+                            }
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 7. POLE A ŘETĚZCE                                        -->
+            <!-- ======================================================== -->
+            <section id="pole-a-retezce">
+                <h2>Pole a textové řetězce</h2>
+                <p>
+                    <strong>Pole (Array)</strong> je souvislý blok paměti obsahující pevný počet prvků stejného datového typu. Prvky pole se indexují od <code>0</code> do <code>N - 1</code>.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>pole_min_max.c – Průchod polem a hledání extrémů</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-c">
+                            #include &lt;stdio.h&gt;
+                            #include &lt;locale.h&gt;
+                            
+                            int main()
+                            {
+                                setlocale(LC_ALL, "");
+                            
+                                // Deklarace a inicializace 5 prvků
+                                int cisla[5] = { 12, 45, 3, 89, 24 };
+                            
+                                int maximum = cisla[0];
+                                int minimum = cisla[0];
+                            
+                                printf("Prvky v poli: ");
+                                for (int i = 0; i < 5; i++)
+                                {
+                                    printf("%d ", cisla[i]);
+                                    if (cisla[i] > maximum) maximum = cisla[i];
+                                    if (cisla[i] < minimum) minimum = cisla[i];
+                                }
+                            
+                                printf("\nNejvyšší číslo v poli: %d\n", maximum);
+                                printf("Nejmenší číslo v poli: %d\n", minimum);
+                            
+                                return 0;
+                            }
+                        </code>
+                    </pre>
+                </figure>
+
+                <h3>Textové řetězce v jazyce C</h3>
+                <p>
+                    V jazyce C neexistuje samostatný primitivní typ <code>string</code>. Textový řetězec je reprezentován jako <strong>pole znaků</strong> typu <code>char</code> zakončené speciálním nulovým bajtem <code>'\0'</code> (null terminator).
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>retezce.c – Práce se znaky a řetězci</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-c">
+                            #include &lt;stdio.h&gt;
+                            #include &lt;locale.h&gt;
+                            
+                            int main()
+                            {
+                                setlocale(LC_ALL, "");
+                            
+                                // Řetězec s automatickým ukončovacím znakem '\0'
+                                char jmeno[] = "Programování";
+                                printf("Text: %s\n", jmeno);
+                            
+                                // Zjištění délky procházením po '\0'
+                                int delka = 0;
+                                while (jmeno[delka] != '\0')
+                                {
+                                    delka++;
+                                }
+                                printf("Počet bajtů řetězce: %d\n", delka);
+                            
+                                return 0;
+                            }
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 8. FUNKCE A MODULARITA                                   -->
+            <!-- ======================================================== -->
+            <section id="funkce-a-modularita">
+                <h2>Funkce a modularita kódu</h2>
+                <p>
+                    Funkce umožňují rozdělit program do samostatných, znovupoužitelných logických celků. Každá funkce má definovaný <strong>návratový typ</strong> (nebo <code>void</code>, pokud nic nevrací), název a volitelné <strong>parametry</strong>.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>funkce.c – Deklarace a volání funkcí</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-c">
+                            #include &lt;stdio.h&gt;
+                            #include &lt;locale.h&gt;
+                            
+                            // Funkce vracející maximální hodnotu z pole 5 celých čísel
+                            int najdiMaximum(int pole[5])
+                            {
+                                int max = pole[0];
+                                for (int i = 1; i < 5; i++)
+                                {
+                                    if (pole[i] > max)
+                                    {
+                                        max = pole[i];
+                                    }
+                                }
+                                return max;
+                            }
+                            
+                            // Procedura s návratovým typem void (pouze vypíše oddělovač)
+                            void vypisOddelovac(char symbol, int delka)
+                            {
+                                for (int i = 0; i < delka; i++)
+                                {
+                                    printf("%c", symbol);
+                                }
+                                printf("\n");
+                            }
+                            
+                            int main()
+                            {
+                                setlocale(LC_ALL, "");
+                            
+                                int data[5] = { 4, 18, 92, 1, 55 };
+                            
+                                vypisOddelovac('=', 30);
+                                printf("Hledání maxima pomocí funkce:\n");
+                                int vysledek = najdiMaximum(data);
+                                printf("Nalezené maximum: %d\n", vysledek);
+                                vypisOddelovac('=', 30);
+                            
+                                return 0;
+                            }
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 9. PROJEKTY ZE CVIČENÍ (PIŠKVORKY & ŠIBENICE)            -->
+            <!-- ======================================================== -->
+            <section id="projekty-z-hodin">
+                <h2>Projekty ze cvičení (Piškvorky a Šibenice)</h2>
+                <p>
+                    Během hodin programování v 3. ročníku vznikly i komplexnější projekty demonstrující souhru 2D polí, herní smyčky a ověřování výherních stavů.
+                </p>
+
+                <h3>1. Piškvorky 3&times;3 v konzoli</h3>
+                <p>
+                    Hra pro dva hráče ('X' a 'O') na herním poli <code>board[3][3]</code> s funkcí pro vykreslení plochy a kontrolou výhry v řádcích, sloupcích i úhlopříčkách.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>piskvorky.c – Kompletní implementace hry z hodin</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-c">
+                            #include &lt;stdio.h&gt;
+                            #include &lt;locale.h&gt;
+                            
+                            // Vykreslení aktuálního stavu herní desky
+                            void renderBoard(char board[3][3], int size)
+                            {
+                                printf("\n  0 1 2\n");
+                                for (int i = 0; i < size; i++)
+                                {
+                                    printf("%d ", i);
+                                    for (int j = 0; j < size; j++)
+                                    {
+                                        printf("%c ", board[i][j]);
+                                    }
+                                    printf("\n");
+                                }
+                                printf("\n");
+                            }
+                            
+                            // Kontrola, zda zadaný hráč (X nebo O) vyhrál
+                            int checkWinner(char board[3][3], char player, int size)
+                            {
+                                // Kontrola řádků a sloupců
+                                for (int i = 0; i < size; i++)
+                                {
+                                    if (board[i][0] == player && board[i][1] == player && board[i][2] == player) return 1;
+                                    if (board[0][i] == player && board[1][i] == player && board[2][i] == player) return 1;
+                                }
+                                // Kontrola diagonál
+                                if (board[0][0] == player && board[1][1] == player && board[2][2] == player) return 1;
+                                if (board[0][2] == player && board[1][1] == player && board[2][0] == player) return 1;
+                            
+                                return 0;
+                            }
+                            
+                            int main()
+                            {
+                                setlocale(LC_ALL, "");
+                            
+                                char board[3][3];
+                                int size = 3;
+                            
+                                // Inicializace prázdného pole tečkami
+                                for (int i = 0; i < size; i++)
+                                    for (int j = 0; j < size; j++)
+                                        board[i][j] = '.';
+                            
+                                char player = 'X';
+                                int moves = 0;
+                            
+                                while (moves < 9)
+                                {
+                                    renderBoard(board, size);
+                                    int row, col;
+                                    printf("Hráč '%c', zadej řádek a sloupec (0-2): ", player);
+                                    scanf_s("%d %d", &row, &col);
+                            
+                                    if (row < 0 || row >= 3 || col < 0 || col >= 3 || board[row][col] != '.')
+                                    {
+                                        printf("Neplatný tah! Pole je obsazené nebo mimo rozsah.\n");
+                                        continue;
+                                    }
+                            
+                                    board[row][col] = player;
+                                    moves++;
+                            
+                                    if (checkWinner(board, player, size))
+                                    {
+                                        renderBoard(board, size);
+                                        printf("Gratulace! Hráč '%c' VYHRÁL!\n", player);
+                                        return 0;
+                                    }
+                            
+                                    player = (player == 'X') ? 'O' : 'X';
+                                }
+                            
+                                renderBoard(board, size);
+                                printf("Remíza! Všechna pole byla zaplněna.\n");
+                                return 0;
+                            }
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 10. LADĚNÍ A TIPY Z PRAXE                                -->
+            <!-- ======================================================== -->
+            <section id="ladeni-a-tipy-z-praxe">
+                <h2>Ladění a tipy z praxe</h2>
+                <p>
+                    V prostředí Visual Studia a při vývoji v C obecně se nejčastěji setkáte s několika typickými chybami, kterým je dobré předcházet:
+                </p>
+
+                <div class="note">
+                    <p>
+                        <strong>1. Chybějící adresní operátor <code>&amp;</code> u <code>scanf_s</code>:</strong><br>
+                        Zápis <code>scanf_s("%d", cislo);</code> místo <code>scanf_s("%d", &amp;cislo);</code> způsobí pád programu (Access Violation), protože funkce se pokusí zapisovat na neexistující adresu rovnou hodnotě proměnné.
+                    </p>
+                </div>
+
+                <div class="note">
+                    <p>
+                        <strong>2. Záměna operátoru <code>=</code> a <code>==</code>:</strong><br>
+                        Příkaz <code>if (a = 5)</code> do proměnné <code>a</code> přiřadí číslo 5 a podmínka je vždy vyhodnocena jako pravdivá (nenulová). Správný zápis porovnání je <code>if (a == 5)</code>.
+                    </p>
+                </div>
+
+                <div class="note">
+                    <p>
+                        <strong>3. Ladění pomocí Breakpointů (F5 / F9):</strong><br>
+                        V levém šedém okraji editoru Visual Studia kliknutím vytvoříte červené kolečko (tzv. <em>breakpoint</em>). Při spuštění klávesou <code>F5</code> se běh programu na tomto řádku pozastaví a v okně proměnných (Locals / Autos) můžete zkoumat přesné aktuální hodnoty v paměti.
+                    </p>
+                </div>
+            </section>
+
+            <footer>
+                <p>Created by <span class="person">Tadeáš Vosyka</span>.</p>
+                <p>&copy; 2026 — Všechna práva vyhrazena.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- PrismJS pro lokální zvýraznění syntaxe -->
     <script src="../../utils/prism.js"></script>
     <script src="../../utils/typography.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const nonactiveLinks = document.querySelectorAll('.sidebar a.nonactive');
-        
-            nonactiveLinks.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
+        (function () {
+            var root = document.documentElement;
+
+            /* --- Přepínač motivu (Dark / Light) --- */
+            var label = document.getElementById('theme-label');
+            function syncLabel() {
+                if (label) {
+                    label.textContent = root.dataset.theme === 'dark' ? 'Světlý režim' : 'Tmavý režim';
+                }
+            }
+            syncLabel();
+
+            var toggleBtn = document.getElementById('theme-toggle');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', function () {
+                    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                    root.dataset.theme = next;
+                    try { localStorage.setItem('theme', next); } catch (e) {}
+                    syncLabel();
+                });
+            }
+
+            /* --- Generování navigace TOC z <section id> + <h2> --- */
+            var toc = document.getElementById('toc');
+            var sections = document.querySelectorAll('.content section[id]');
+            sections.forEach(function (s) {
+                var h2 = s.querySelector('h2');
+                if (h2) {
+                    var a = document.createElement('a');
+                    a.href = '#' + s.id;
+                    a.textContent = h2.textContent;
+                    toc.appendChild(a);
+                }
+            });
+
+            /* --- Zvýraznění aktivní sekce v TOC při posouvání --- */
+            var links = toc.querySelectorAll('a');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    links.forEach(function (l) {
+                        l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+                    });
+                });
+            }, { rootMargin: '-15% 0px -75% 0px' });
+            sections.forEach(function (s) { io.observe(s); });
+
+            /* --- Kopírování kódu do schránky --- */
+            document.querySelectorAll('.copy').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var figure = btn.closest('.code');
+                    if (!figure) return;
+                    var codeElem = figure.querySelector('code');
+                    if (!codeElem) return;
+                    var text = codeElem.textContent;
+
+                    navigator.clipboard.writeText(text).then(function () {
+                        var origText = btn.textContent;
+                        btn.textContent = 'Zkopírováno';
+                        btn.classList.add('done');
+                        setTimeout(function () {
+                            btn.textContent = origText;
+                            btn.classList.remove('done');
+                        }, 1600);
+                    }).catch(function() {
+                        btn.textContent = 'Chyba';
+                    });
                 });
             });
-        });
+
+            /* --- Mobilní otevírání bočního menu --- */
+            var body = document.body;
+            var menuBtn = document.getElementById('menu-btn');
+            if (menuBtn) {
+                menuBtn.addEventListener('click', function () {
+                    body.classList.toggle('menu-open');
+                });
+            }
+            if (toc) {
+                toc.addEventListener('click', function () {
+                    body.classList.remove('menu-open');
+                });
+            }
+        })();
     </script>
 </body>
 </html>

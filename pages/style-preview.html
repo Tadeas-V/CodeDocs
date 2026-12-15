@@ -1,63 +1,435 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeDocs/StylePreview</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeDocs - StylePreview</title>
 
-    <link rel="stylesheet" href="../styles/style.css">
+    <script>
+    /* Nastaví motiv před vykreslením (bez bliknutí): uložená volba, jinak systémová */
+    (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+    })();
+    </script>
+
+    <link rel="stylesheet" href="../styles/prism.css">
+    <link rel="stylesheet" href="../styles/cards.css">
+    <link rel="stylesheet" href="../styles/pages/style-preview.css">
 </head>
 <body>
+    <aside class="sidebar" id="sidebar">
+        <p class="site-name"><a href="../index.html">CodeDocs</a></p>
+        <p class="site-sub">StylePreview</p>
 
-<!--===========================================
-=                 Boční panel                 =
-============================================-->
-
-    <aside class="sidebar">
-        <div class="logo">
-            <h1>
-                <a href="./style-preview.html">
-                    🪷 StylePreview
-                </a>
-            </h1>
+        <div class="site-go-back">
+            <a href="../cards.html">Zpět na CodeCards</a>
         </div>
 
-        <nav class="menu">
-            <ul>
-                <li><a href="../index.html">
-                    📖 CodeDocs
-                </a></li>
-            </ul>
+        <nav class="toc" id="toc" aria-label="Obsah"></nav>
 
-            <div class="menu-section">
-                <h3>NonActive</h3>
-                <ul>
-                    <li><a href="#nonactive" class="nonactive">NonActive</a></li>
-                </ul>
-            </div>
-        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button">
+            <span id="theme-label">Tmavý režim</span><span class="swatch" aria-hidden="true"></span>
+        </button>
     </aside>
 
-<!--============================================
-=               Hlavní struktura               =
-=============================================-->
+    <div class="main">
+        <div class="topbar">
+            <button type="button" id="menu-btn" aria-controls="sidebar">Menu</button>
+            <span>StylePreview &ndash; CodeDocs</span>
+        </div>
+        <div class="stripe"></div>
 
-    <main class="content">
-        <h1>Úvod</h1>
-        
-        <p>Na této speciální stránce se dozvíte více o vzhledu daných prvků.<br>Dozvíte se zde o tom jak vypadájí určité značky jako je <code>&lt;code&gt;</code>, <code>&lt;kbd&gt;</code> a další.</p>
+        <main class="content">
+            <header class="hero">
+                <h1>StylePreview</h1>
+                <p>
+                    Oficiální vzorník stylů, typografie a uživatelských komponent projektu CodeDocs. Slouží jako referenční přehled pro jednotný vzhled všech stránek.
+                </p>
+            </header>
 
-        <h2>Základní vzhled</h2>
+            <!-- ======================================================== -->
+            <!-- 1. ÚVOD DO DESIGN SYSTEMU                                -->
+            <!-- ======================================================== -->
+            <section id="uvod-design-system">
+                <h2>Úvod do Design Systemu</h2>
+                <p>
+                    Vzhled projektu CodeDocs je postaven na moderním systému CSS proměnných a barevném prostoru <code>OKLab</code> (prostřednictvím <code>color-mix()</code>). Každá sekce nebo programovací jazyk si definuje dvě základní barvy:
+                </p>
+                <ul>
+                    <li><code>--brand</code> &ndash; primární identifikační barva dané technologie</li>
+                    <li><code>--accent</code> &ndash; doplňková kontrastní barva pro zvýraznění a přechody</li>
+                </ul>
+                <p>
+                    Všechny ostatní odstíny (pozadí, povrchy, linky, text a barvy v tmavém/světlém režimu) se automaticky a matematicky dopočítávají ze základu v <code>primary-style.css</code>.
+                </p>
 
-        <p></p>
+                <div class="preview-grid">
+                    <div class="swatch-card">
+                        <div class="swatch-color" style="background: var(--brand);"></div>
+                        <span class="swatch-name">Brand barva</span>
+                        <span class="swatch-val">var(--brand)</span>
+                    </div>
+                    <div class="swatch-card">
+                        <div class="swatch-color" style="background: var(--accent);"></div>
+                        <span class="swatch-name">Accent barva</span>
+                        <span class="swatch-val">var(--accent)</span>
+                    </div>
+                    <div class="swatch-card">
+                        <div class="swatch-color" style="background: var(--surface);"></div>
+                        <span class="swatch-name">Surface (povrch)</span>
+                        <span class="swatch-val">var(--surface)</span>
+                    </div>
+                    <div class="swatch-card">
+                        <div class="swatch-color" style="background: var(--line);"></div>
+                        <span class="swatch-name">Line (oddělovač)</span>
+                        <span class="swatch-val">var(--line)</span>
+                    </div>
+                </div>
+            </section>
 
-<!-------------------  Footer  -------------------->
-        <footer>
-                <p>Created by <i>Tadeáš Vosyka</i>.</p>
-            <p>&copy; 2026 — Všechna práva vyhrazena.</p>
-        </footer>
-    </main>
+            <!-- ======================================================== -->
+            <!-- 2. TYPOGRAFIE A TEXT                                     -->
+            <!-- ======================================================== -->
+            <section id="typografie-a-text">
+                <h2>Typografie a textové elementy</h2>
+                <p>
+                    Typografie kombinuje písma <strong>Bricolage Grotesque</strong> pro nadpisy, <strong>Instrument Sans</strong> pro plynulý text odstavců a <strong>JetBrains Mono</strong> pro zdrojové kódy a technické hodnoty.
+                </p>
 
+                <h1>Nadpis H1 (Bricolage Grotesque 700)</h1>
+                <h2>Nadpis H2 (Bricolage Grotesque 700)</h2>
+                <h3>Nadpis H3 (Bricolage Grotesque 600)</h3>
+                <h4>Nadpis H4 (Bricolage Grotesque 600)</h4>
+
+                <p>
+                    Běžný odstavec s ukázkou formátování: <strong>tučný text (&lt;strong&gt;)</strong>, <em>kurzíva (&lt;em&gt;)</em>, <u>podtržený text (&lt;u&gt;)</u>, <s>přeškrtnutý text (&lt;s&gt;)</s> a <mark style="background: color-mix(in oklab, var(--accent) 35%, transparent); padding: .1em .3em; border-radius: .2rem;">zvýrazněný text (&lt;mark&gt;)</mark>.
+                </p>
+                <p>
+                    Chemické a matematické indexy: H<sub>2</sub>O (dolní index &lt;sub&gt;) nebo 2<sup>10</sup> = 1024 (horní index &lt;sup&gt;).
+                </p>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 3. KÓD, KLÁVESNICE A TERMINÁL                            -->
+            <!-- ======================================================== -->
+            <section id="kod-a-klavesnice">
+                <h2>Kód, klávesnice a terminálový výstup</h2>
+                <p>
+                    Pro zobrazení technických informací v textu používáme specializované sémantické tagy:
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Inline kód <code>&lt;code&gt;</code>:</strong> Používá se pro funkce, klíčová slova nebo názvy proměnných, např. <code>printf()</code>, <code>int x = 10;</code> nebo <code>localStorage.getItem()</code>.
+                    </li>
+                    <li>
+                        <strong>Klávesové zkratky <code>&lt;kbd&gt;</code>:</strong> Stylované klávesy jako na fyzické klávesnici:
+                        stiskněte <kbd>Ctrl</kbd> + <kbd>C</kbd> pro kopírování, <kbd>F5</kbd> pro ladění nebo <kbd>Alt</kbd> + <kbd>Tab</kbd> pro přepnutí oken.
+                    </li>
+                    <li>
+                        <strong>Ukázka výstupu <code>&lt;samp&gt;</code>:</strong> Označuje výstup programu či terminálu:
+                        Systém vrátil návratový kód <samp>0 (Success)</samp> nebo chybovou hlášku <samp>404 Not Found</samp>.
+                    </li>
+                    <li>
+                        <strong>Proměnná <code>&lt;var&gt;</code>:</strong> V matematických výrazech jako <var>x</var><sup>2</sup> + <var>y</var><sup>2</sup> = <var>r</var><sup>2</sup>.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 4. KÓDOVÉ BLOKY                                          -->
+            <!-- ======================================================== -->
+            <section id="kodove-bloky">
+                <h2>Kódové bloky s kopírováním (PrismJS)</h2>
+                <p>
+                    Všechny ukázky zdrojového kódu na webu jsou uzavřeny v elementu <code>&lt;figure class="code"&gt;</code>. Horní lišta <code>&lt;figcaption&gt;</code> obsahuje název souboru či jazyka a funkční tlačítko pro kopírování do schránky.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>ukazka_komponenty.js</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre><code class="language-javascript">// Ukázka formátování zdrojového kódu
+function pozdrav(jmeno) {
+    const cas = new Date().toLocaleTimeString();
+    console.log(`[${cas}] Ahoj, ${jmeno}!`);
+    return true;
+}
+
+pozdrav("Tadeáš");</code></pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 5. INFORMAČNÍ BOXY (NOTES & CALLOUTS)                     -->
+            <!-- ======================================================== -->
+            <section id="informacni-boxy">
+                <h2>Informační boxy a poznámky (.note)</h2>
+                <p>
+                    Třída <code>.note</code> slouží k vypíchnutí důležitých upozornění, rad, tipů z výuky nebo odkazů na další materiály.
+                </p>
+
+                <div class="note">
+                    <p>
+                        <strong>Tip z praxe:</strong> Klávesou <code>F12</code> v moderních prohlížečích otevřete vývojářské nástroje (Chrome DevTools), kde můžete přímo zkoumat CSS proměnné, flexbox rozložení i síťové požadavky.
+                    </p>
+                </div>
+
+                <div class="note">
+                    <p>
+                        <strong>Upozornění:</strong> Všechny barvy se v závislosti na zvoleném motivu (světlý / tmavý) automaticky přepočítávají tak, aby byl vždy zaručen dostatečný kontrast podle standardů přístupnosti WCAG AA.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 6. SEZNAMY A STRUKTURA                                   -->
+            <!-- ======================================================== -->
+            <section id="seznamy">
+                <h2>Seznamy a struktura</h2>
+                <p>
+                    Styly seznamů používají vlastní akcentní barvy pro odrážky a čísla:
+                </p>
+
+                <h3>Nečíslovaný seznam (Unordered List)</h3>
+                <ul>
+                    <li>První položka seznamu</li>
+                    <li>
+                        Druhá položka s vnořeným seznamem:
+                        <ul>
+                            <li>Vnořená podpoložka A</li>
+                            <li>Vnořená podpoložka B</li>
+                        </ul>
+                    </li>
+                    <li>Třetí položka seznamu</li>
+                </ul>
+
+                <h3>Číslovaný seznam (Ordered List)</h3>
+                <ol>
+                    <li>Nainstalujte potřebné nástroje</li>
+                    <li>Otevřete projekt v editoru</li>
+                    <li>Spusťte kompilaci nebo lokální server</li>
+                </ol>
+
+                <h3>Popisný seznam (Definition List)</h3>
+                <dl style="margin: 1.5rem 0;">
+                    <dt style="font-weight: 700; color: var(--brand-ink);">HTML5</dt>
+                    <dd style="margin: 0 0 1rem 1rem; color: var(--muted);">Značkovací jazyk definující sémantickou kostru dokumentu.</dd>
+                    <dt style="font-weight: 700; color: var(--brand-ink);">CSS3</dt>
+                    <dd style="margin: 0 0 1rem 1rem; color: var(--muted);">Kaskádové styly popisující vzhled, rozložení a animace prvků.</dd>
+                </dl>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 7. TABULKY                                               -->
+            <!-- ======================================================== -->
+            <section id="tabulky">
+                <h2>Tabulky (Data Tables)</h2>
+                <p>
+                    Přehledná tabulka s hover efektem na řádcích a jasným ohraničením buněk:
+                </p>
+
+                <table class="preview-table">
+                    <thead>
+                        <tr>
+                            <th>Technologie</th>
+                            <th>Typ</th>
+                            <th>Přípona</th>
+                            <th>Stav na webu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Jazyk C</strong></td>
+                            <td>Kompilovaný jazyk</td>
+                            <td><code>.c</code></td>
+                            <td><span style="color: #4cd734; font-weight: 600;">▲ Active</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bash</strong></td>
+                            <td>Shell &amp; Skriptování</td>
+                            <td><code>.sh</code></td>
+                            <td><span style="color: #4cd734; font-weight: 600;">▲ Active</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Python</strong></td>
+                            <td>Interpretovaný jazyk</td>
+                            <td><code>.py</code></td>
+                            <td><span style="color: #4cd734; font-weight: 600;">▲ Active</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>PrismHelp</strong></td>
+                            <td>Nápověda / Pluginy</td>
+                            <td><code>.html</code></td>
+                            <td><span style="color: #4cd734; font-weight: 600;">▲ Active</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 8. FORMULÁŘOVÉ PRVKY A TLAČÍTKA                          -->
+            <!-- ======================================================== -->
+            <section id="formulare-a-tlacitka">
+                <h2>Tlačítka a formulářové prvky</h2>
+                <p>
+                    Styly interaktivních prvků s hover efekty a plynulými přechody:
+                </p>
+
+                <div style="display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; margin: 1.5rem 0;">
+                    <button type="button" class="btn-preview btn-primary">Primární tlačítko</button>
+                    <button type="button" class="btn-preview btn-secondary">Sekundární tlačítko</button>
+                    <input type="text" class="input-preview" placeholder="Textový vstup…" style="width: 200px;">
+                    <input type="search" class="input-preview" placeholder="Hledat…" style="width: 160px;">
+                </div>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 9. KOMPONENTA KARET                                      -->
+            <!-- ======================================================== -->
+            <section id="komponenta-karet">
+                <h2>Komponenta kartiček (.card)</h2>
+                <p>
+                    Karty na stránce <a href="../cards.html">cards.html</a> představují dlaždicový rozcestník. Každá karta nese levý barevný akcentní proužek, štítek s příponou a indikátor stavu rozpracovanosti:
+                </p>
+
+                <div class="grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+                    <a class="card style-preview" href="#" style="pointer-events: none;">
+                        <span class="ext">.preview</span>
+                        <span class="status active"></span>
+                        <strong>StylePreview</strong>
+                        <span class="desc">Aktivní karta s fialovo-růžovým akcentem</span>
+                    </a>
+
+                    <a class="card lang-c" href="#" style="pointer-events: none;">
+                        <span class="ext">.c</span>
+                        <span class="status active"></span>
+                        <strong>C Language</strong>
+                        <span class="desc">Karta s modrým brandovým proužkem</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 10. CITACE A ODDĚLOVAČE                                  -->
+            <!-- ======================================================== -->
+            <section id="citace-a-oddelovace">
+                <h2>Citace a oddělovače</h2>
+                <p>
+                    Pro zvýraznění citátů, myšlenek nebo externích referencí slouží blok <code>&lt;blockquote&gt;</code> s volitelným zdrojem <code>&lt;cite&gt;</code>:
+                </p>
+
+                <blockquote>
+                    „Programování je umění říct počítači, co má dělat, takovým způsobem, aby tomu rozuměl i člověk.“
+                    <cite>&ndash; Donald Knuth</cite>
+                </blockquote>
+
+                <hr style="border: none; border-top: 1px solid var(--line); margin: 2.5rem 0;">
+
+                <p>
+                    Vodorovná čára <code>&lt;hr&gt;</code> slouží k decentnímu oddělení tematických celků v rámci stránky.
+                </p>
+            </section>
+
+            <footer>
+                <p>Created by <span class="person">Tadeáš Vosyka</span>.</p>
+                <p>&copy; 2026 — Všechna práva vyhrazena.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- PrismJS pro lokální zvýraznění syntaxe -->
+    <script src="../utils/prism.js"></script>
     <script src="../utils/typography.js"></script>
+    <script>
+        (function () {
+            var root = document.documentElement;
+
+            /* --- Přepínač motivu (Dark / Light) --- */
+            var label = document.getElementById('theme-label');
+            function syncLabel() {
+                if (label) {
+                    label.textContent = root.dataset.theme === 'dark' ? 'Světlý režim' : 'Tmavý režim';
+                }
+            }
+            syncLabel();
+
+            var toggleBtn = document.getElementById('theme-toggle');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', function () {
+                    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                    root.dataset.theme = next;
+                    try { localStorage.setItem('theme', next); } catch (e) {}
+                    syncLabel();
+                });
+            }
+
+            /* --- Generování navigace TOC z <section id> + <h2> --- */
+            var toc = document.getElementById('toc');
+            var sections = document.querySelectorAll('.content section[id]');
+            sections.forEach(function (s) {
+                var h2 = s.querySelector('h2');
+                if (h2) {
+                    var a = document.createElement('a');
+                    a.href = '#' + s.id;
+                    a.textContent = h2.textContent;
+                    toc.appendChild(a);
+                }
+            });
+
+            /* --- Zvýraznění aktivní sekce v TOC při posouvání --- */
+            var links = toc.querySelectorAll('a');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    links.forEach(function (l) {
+                        l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+                    });
+                });
+            }, { rootMargin: '-15% 0px -75% 0px' });
+            sections.forEach(function (s) { io.observe(s); });
+
+            /* --- Kopírování kódu do schránky --- */
+            document.querySelectorAll('.copy').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var figure = btn.closest('.code');
+                    if (!figure) return;
+                    var codeElem = figure.querySelector('code');
+                    if (!codeElem) return;
+                    var text = codeElem.textContent;
+
+                    navigator.clipboard.writeText(text).then(function () {
+                        var origText = btn.textContent;
+                        btn.textContent = 'Zkopírováno';
+                        btn.classList.add('done');
+                        setTimeout(function () {
+                            btn.textContent = origText;
+                            btn.classList.remove('done');
+                        }, 1600);
+                    }).catch(function() {
+                        btn.textContent = 'Chyba';
+                    });
+                });
+            });
+
+            /* --- Mobilní otevírání bočního menu --- */
+            var body = document.body;
+            var menuBtn = document.getElementById('menu-btn');
+            if (menuBtn) {
+                menuBtn.addEventListener('click', function () {
+                    body.classList.toggle('menu-open');
+                });
+            }
+            if (toc) {
+                toc.addEventListener('click', function () {
+                    body.classList.remove('menu-open');
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

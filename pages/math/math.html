@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="../../styles/math-style.css">
+
+    <title>MathDocs</title>
+
+    <!-- Načtení stylů a skriptu KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+            delimiters: [
+              {left: '$$', right: '$$', display: true},
+              {left: '$', right: '$', display: false}
+            ]
+        });"></script>
+</head>
+<body>
+
+<!--===========================================
+=                 Boční panel                 =
+============================================-->
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h1><a href="./index.html">
+                    📝 MathDocs
+            </a></h1>
+        </div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="../../index.html">
+                    📖 CodeDocs [Home]
+                </a></li>
+                <li><a href="./js-math-markdown.html">
+                    🔢 JS Math Markdown Editor
+                </a></li>
+                <li><a href="./math-help.html">
+                    📐 MathHelp
+                </a></li>
+            </ul>
+        </nav>
+    </aside>
+    
+<!--============================================
+=            Hlavní struktura                  =
+=============================================-->
+
+    <main class="content">
+        <h1>MathDocs</h1>
+        <p>
+            Vítejte v dokumentaci MathDocs. Tato stránka složí primárně pro maturitní a příjímačkové učení. Níže tak naleznete ucelený přehled řešení příkladů, nutné vzorečky či pravidla. Tato stránka je tak rozdělena na dvě hlavní části:
+        </p>
+        <ul>
+            <li>Maturitní</li>
+            <li>příjímačkové  (vysokoškolské)</li>
+        </ul>
+
+        <hr>
+
+        <section id="maturita">
+            <h1>Maturitní část</h1>
+            text
+            
+            <h2>Kvadratické rovnice</h2>
+            text
+            <h3>Vzorec:</h3>
+            <p>Vzorec Kvadratické rovnice</p>
+            
+            $$
+                a x^2 \times b x \times c
+            $$
+        </section>
+
+        <hr>
+
+        <section id="prijimacky">
+            <h1>Příjímačkové část (vysokoškolské)</h1>
+            text
+        </section>
+
+<!-------------------  Footer  -------------------->
+        <footer>
+            <p>Created by <i>Google Gemini (AI)</i> and <i>Tadeáš Vosyka</i>.</p>
+            <p>&copy; 2026 — Všechna práva vyhrazena.</p>
+        </footer>
+    </main>
+
+    <script src="../../utils/typography.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const nonactiveLinks = document.querySelectorAll('.sidebar a.nonactive');
+        
+            nonactiveLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -17,19 +17,18 @@
 
     <link rel="stylesheet" href="./styles/prism.css">
     <link rel="stylesheet" href="./styles/pages/main.css">
-    <style>
-        :root {
-            --brand:  #475569;
-            --accent: #cbd5e1;
-        }
-    </style>
 </head>
 <body>
     <aside class="sidebar" id="sidebar">
-        <p class="site-name">CodeDocs</p>
-        <p class="site-sub"></p>
+        <p class="site-name"><a href="../index.html">CodeDocs</a></p>
+        <p class="site-sub">Home Page</p>
+
+        <div class="site-go-back">
+            <a href="cards.html">Jít na CodeCards</a>
+        </div>
         
         <nav class="toc" id="toc" aria-label="Obsah"></nav>
+
         <button class="theme-toggle" id="theme-toggle" type="button">
             <span id="theme-label">Tmavý režim</span><span class="swatch" aria-hidden="true"></span>
         </button>
@@ -46,8 +45,7 @@
             <header class="hero">
                 <h1>Vítej v CodeDocs</h1>
                 <p>
-                    Můj osobní vývojářský deník, interaktivní zápisník a ucelená knihovna programátorských znalostí a mnohem více.<br>
-                    <a href="./index-old.html">Stará stránka</a>
+                    Můj osobní vývojářský deník, interaktivní zápisník a ucelená knihovna programátorských znalostí a mnohem více.
                 </p>
             </header>
 
@@ -87,7 +85,16 @@
 
                 <p>Zde najdeme všechny stránky, které tu jsou od jednoduchých jako je čeština, nebo matika po složitější a programové jako je python, csharp nebo třeba bash.</p>
 
-                <p>Odkaz na kartičky <a href="./cards.html">ZDE</a>.</p>
+                
+                <div class="grid">
+                    <a class="card home-preview" href="cards.html">
+                        <span class="ext">home-page</span>
+                        <span class="status active"></span>
+                        <strong>Cards</strong>
+                        <span class="desc">Description</span>
+                    </a>
+                </div>
+                <p>(Toto je malá ukázka kartičky dané stránky, na stránce <code>cards/</code>)</p>
             </section>
             
             <footer>

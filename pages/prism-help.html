@@ -1,767 +1,656 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeDocs/PrismHelp</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeDocs - PrismHelp</title>
+
+    <script>
+    /* Nastaví motiv před vykreslením (bez bliknutí): uložená volba, jinak systémová */
+    (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+    })();
+    </script>
 
     <link rel="stylesheet" href="../styles/prism.css">
-    <link rel="stylesheet" href="../styles/style.css">
     <link rel="stylesheet" href="../styles/prism-style.css">
 </head>
 <body>
+    <aside class="sidebar" id="sidebar">
+        <p class="site-name"><a href="../index.html">CodeDocs</a></p>
+        <p class="site-sub">PrismHelp</p>
 
-<!--===========================================
-=                 Boční panel                 =
-============================================-->
-
-    <aside class="sidebar">
-        <div class="logo">
-            <h1>
-                <a href="./prism-help.html">
-                    🧩 PrismHelp
-                </a>
-            </h1>
+        <div class="site-go-back">
+            <a href="../cards.html">Zpět na CodeCards</a>
         </div>
 
-        <nav class="menu">
-            <ul>
-                <li><a href="../index.html">📖 CodeDocs</a></li>
-                <li><a href="#main-structure">Hlavní struktura</a></li>
-            </ul>
+        <nav class="toc" id="toc" aria-label="Obsah"></nav>
 
-            <div class="menu-section">
-                <h3>Prism Pluginy</h3>
-                <ul>
-                    <li><a href="#line-numbers">Line Numbers</a></li>
-                    <li><a href="#line-highlight">Line Highlight</a></li>
-                    <li><a href="#show-language">Show Language</a></li>
-                    <li><a href="#inline-color">Inline Color</a></li>
-                    <li><a href="#command-line">Command Line</a></li>
-                    <li><a href="#normalize-whitespace">Normalize Whitespace</a></li>
-                    <li><a href="#toolbar">Toolbar</a></li>
-                    <li><a href="#copy-to-clipboard">Copy to Clipboard Button</a></li>
-                    <li><a href="#match-braces">Match Braces</a></li>
-                    <li><a href="#treeview">Treeview</a></li>
-                </ul>
-            </div>
-        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button">
+            <span id="theme-label">Tmavý režim</span><span class="swatch" aria-hidden="true"></span>
+        </button>
     </aside>
 
-<!--============================================
-=               Hlavní struktura               =
-=============================================-->
-
-    <main class="content">
-        <h1>Soukromé poznámky pro práci s PrismJS</h1>
-        
-        <p>Tato stránka slouží jako přehledná nápověda a tahák pro použití jednotlivých pluginů knihovny PrismJS v projektu CodeDocs.</p>
-
-<!--============================================
-=                Main Structure                =
-=============================================-->
-
-        <h2 id="main-structure">Hlavní struktura</h2>
-
-        <p>PrismJS je speciální "kódování", která nám zajišťuje barevné parsování kódových blocků.</p>
-        <p>Píše se pomocí značky <code>&lt;pre&gt;</code> a v ní vnořené značky <code>&lt;code&gt;</code> se třídou určující jazyk v něm.</p>
-        <p>Vzhled je velmi jednoduchý:</p>
-
-        <pre>
-            <code class="lang-html">
-                &lt;pre&gt;
-                    &lt;code class="language-txt"&gt;
-                        Prostor pro kód
-                    &lt;/code&gt;
-                &lt;/pre&gt;
-
-                &lt;!-- nebo --&gt;
-
-                &lt;pre&gt;
-                    &lt;code class="lang-txt"&gt;
-                        Prostor pro kód
-                    &lt;/code&gt;
-                &lt;/pre&gt;
-            </code>
-        </pre>
-
-        <p>Pluginy se pak píší převážně jako třída či jiné atributy značky <code>&lt;pre&gt;</code>, ale mouhou se psát i do <code>&lt;body&gt;</code>, chceme-li, aby platila pro veškeré kódy. <i>(viz níže)</i></p>
-
-<!--============================================
-=                 Line Numbers                 =
-=============================================-->
-
-        <h2 id="line-numbers">Číslování řádků</h2>
-        <p><span class="plug"><a href="https://prismjs.com/plugins/line-numbers/" target="_blank">Line Numbers</a></span></p>
-
-        <p><b>Line Numbers</b> funguje velmi jednoduše. Stačí nám do třídy <code>&lt;pre&gt;</code> napsat <code>line-numbers</code> a získáme očíslování. Lze ho zapsat i do jiných značek jako je třeba <code>&lt;body&gt;</code>, což aplikuje tento plugin na veškeré vnořené kódy.</p>
-        <p>Pro jeho případné vypnutí pak funguje <code>no-line-numbers</code>. Slouží primárně pro druhé zmíněné použití.</p>
-
-        <span class="out">Ukázka:</span>
-        
-        <pre class="line-numbers">
-            <code class="lang-html">
-                &lt;!DOCTYPE html&gt;
-                &lt;html lang="en"&gt;
-                &lt;head&gt;
-                    &lt;meta charset="UTF-8"&gt;
-                    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-                    &lt;title>Document&lt;/title&gt;
-                &lt;/head&gt;
-                &lt;body&gt;
-                    |
-                &lt;/body&gt;
-                &lt;/html&gt;
-            </code>
-        </pre>
-
-        <p>Také můžeme využít atribut <code>data-start</code>, který nám řáká, od jakého řádku máme začít:</p>
-
-        <span class="out">Ukázka:</span>
-        
-        <pre
-            class="line-numbers"
-            data-start="5"
-        >
-            <code class="lang-html">
-                    &lt;title>Document&lt;/title&gt;
-                &lt;/head&gt;
-                &lt;body&gt;
-                    |
-                &lt;/body&gt;
-                &lt;/html&gt;
-            </code>
-        </pre>
-
-        <p>Což nám perfektně dokáže ukazovat vnitřky kódu bez starostí.</p>
-
-<!--============================================
-=                Line Highlight                =
-=============================================-->
-
-        <h2 id="line-highlight">Zvýraznění řádků</h2>
-        <p><span class="plug"><a href="https://prismjs.com/plugins/line-highlight/" target="_blank">Line Highlight</a></span></p>
-
-        <p>Pro <b>Line Highlight</b> potřebujeme speciální atribut <code>data-line</code>. Díky němu dokážeme zvíraznit potřebné řádky.</p>
-        <p><b>Line Highlight</b> má speciální vlastnost. Napíšeme-li ho jako jediný atribut značky <code>&lt;pre&gt;</code>, sám nám ukáže kolikátý řádek kódu je zvýrazněný:</p>
-        
-        <span class="out">Ukázka 1:</span>
-        
-        <pre data-line="1, 4-6">
-            <code class="lang-html">
-                &lt;!DOCTYPE html&gt;
-                &lt;html lang="en"&gt;
-                &lt;head&gt;
-                    &lt;meta charset="UTF-8"&gt;
-                    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-                    &lt;title>Document&lt;/title&gt;
-                &lt;/head&gt;
-                &lt;body&gt;
-                    |
-                &lt;/body&gt;
-                &lt;/html&gt;
-            </code>
-        </pre>
-
-        <p>Zde jsme použili <code>data-line="1, 4-6"</code>, což nám krásně ukazuje jak jednořádkové tak více řádkový zvýraznění. A nyní s <b>Line Numbers</b>:
-        </p>
-
-        <span class="out">Ukázka 2:</span>
-        
-        <pre
-            class="line-numbers"
-            data-line="1, 4-6"
-            data-line-offset="7"
-        >
-            <code class="lang-html">
-                &lt;!DOCTYPE html&gt;
-                &lt;html lang="en"&gt;
-                &lt;head&gt;
-                    &lt;meta charset="UTF-8"&gt;
-                    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-                    &lt;title>Document&lt;/title&gt;
-                &lt;/head&gt;
-                &lt;body&gt;
-                    |
-                &lt;/body&gt;
-                &lt;/html&gt;
-            </code>
-        </pre>
-
-<!--============================================
-=                Show Language                 =
-=============================================-->
-
-        <h2 id="show-language">Ukázání jazyka</h2>
-        <p><span class="plug"><a href="https://prismjs.com/plugins/show-language/" target="_blank">Show Language</a></span></p>
-
-        <p><b>Show Language</b> ukazuje jazyk podle toho, co napíšeme do <code>language-xxxx</code> (případně <code>lang-xxxx</code>).</p>
-
-        <p>Napíšeme-li <code>lang-py</code>, získáme Python. Stejně tak můžeme napsat i <code>python</code>.</p>
-
-        <span class="out">Ukázka:</span>
-
-        <pre>
-            <code class="lang-py">
-                text = "Tohle je Python."
-            </code>
-        </pre>
-
-        <p>Můžeme však využít i atribut <code>data-language</code>, kterým určíme, co přesně máme ukázat. Místo klasického <code>HTML</code> tak můžeme napsat klidně: <code>data-language="HyperText Markup Languages"</code>.</p>
-
-        <span class="out">Ukázka:</span>
-
-        <pre data-language="HyperText Markup Languages">
-            <code class="lang-py">
-                &lt;p&gt;Tohle je HTML.&lt;/p&gt;
-            </code>
-        </pre>
-
-        <p><b>Je nutné dodat, že aby nám toto fungovalo, potřebujeme také <a href="#toolbar">Toolbar</a>.</b></p>
-
-<!--============================================
-=                 Inline Color                 =
-=============================================-->
-
-        <h2 id="inline-color">❌ Náhled barevných kódů</h2>
-        <p><span class="plug"><a href="https://prismjs.com/plugins/inline-color/" target="_blank">Inline Color</a></span></p>
-
-        <p><b>Inline Color</b> by mělo zobrazovat malý čtvereček před barvou, ale z neznámích důvodů to zde nefunguje.</p>
-        
-        <pre>
-            <code class="lang-css">
-                .box {
-                    background-color: #ff5733;
-                    color: rgba(0, 0, 0, 0.8);
-                }
-            </code>
-        </pre>
-
-<!--============================================
-=                 Command Line                 =
-=============================================-->
-
-        <h2 id="command-line">Příkazová řádka</h2>
-        <p><span class="plug"><a href="https://prismjs.com/plugins/command-line/" target="_blank">Command Line</a></span></p>
-
-        <p><b>Command Line</b> složí primárně pro skriptování. Pro zobrazení potřebujeme značce <code>&lt;pre&gt;</code> dát třídu <code>command-line</code>. Tím nám PrismJS automaticky vygeneruje základní adresu <code>[user@localhost] $</code>.</p>
-
-        <span class="out">Ukázka:</span>
-        
-        <pre
-            data-language="Ubuntu"
-            class="command-line"
-        >
-            <code class="lang-sh">
-                whoami
-            </code>
-        </pre>
-
-        <p>Chceme-li však, tuto adresu upravit, musíme použít <code>data-user</code> a <code>data-host</code>:</p>
-        <p>Pro příklad použijeme <code>data-user="ubuntu"</code> a <code>data-host="host"</code>.</p>
-
-        <span class="out">Ukázka:</span>
-
-        <pre
-            data-language="Ubuntu"
-            class="command-line"
-            data-user="ubuntu"
-            data-host="host"
-        >
-            <code class="lang-sh">
-                whoami
-            </code>
-        </pre>
-
-        <p>Když už máme v ukázce příkaz <code>whoami</code>, chtělo by to nějaký ten výstup, že?</p>
-
-        <span class="out">Ukázka výstupu:</span>
-        
-        <pre
-            data-language="Ubuntu"
-            class="command-line"
-            data-user="ubuntu"
-            data-host="host"
-            data-output="2"
-        >
-            <code class="lang-sh">
-                    whoami
-                    [ubuntu@host]
-            </code>
-        </pre>
-
-        <p>Zde jsme použili atribut <code>data-output</code>, který řekne, které řádky jsou výstupem. Takže v <i>Ukázka výstupu</i> jsme použili <code>data-output="2"</code>.</p>
-
-        <br>
-        <p>Pro lepší prompt, třeba v Powershellu, se využívá atribut <code>data-prompt</code>.
-        </p>
-
-        <span class="out">Ukázka:</span>
-
-        <pre
-            data-language="PowerShell"
-            class="command-line"
-            data-prompt="PS C:\Users\CodeDocs>"
-            data-output="2"
-        >
-            <code class="lang-ps1">
-                whoami
-                CodeDocs\host
-            </code>
-        </pre>
-
-        <p>Dále tu máme také je <code>data-filter-output</code>, který složí pro jednoduší odfiltrování výstupu. A <code>data-continuation-str</code> sloužící jako pokračování příkazu třeba pro příkaz <code>echo</code>:</p>
-        
-        <span class="out">Ukázka:</span>
-        <pre
-            class="command-line"
-            data-filter-output="(out)"
-            data-continuation-str="\"
-        >
-            <code class="lang-bash">
-                export MY_VAR=123
-                echo "hello"
-                (out)hello
-                echo one \
-                two \
-                three
-                (out)one two three
-                (out) 
-                echo "goodbye"
-                goodbye
-            </code>
-        </pre>
-
-        <span class="out">Zápis ukázky:</span>
-
-        <pre
-            class="line-numbers"
-            data-start="-5"
-        >
-            <code class="lang-html">
-                &lt;pre
-                    class="command-line"
-                    data-filter-output="(out)"
-                    data-continuation-str="\"
-                &gt;
-                    &lt;code class="lang-bash"&gt;
-                        export MY_VAR=123
-                        echo "hello"
-                        (out)hello
-                        echo one \
-                        two \
-                        three
-                        (out)one two three
-                        (out) 
-                        echo "goodbye"
-                        goodbye
-                    &lt;/code&gt;
-                &lt;/pre&gt;
-            </code>
-        </pre>
-
-        <p>Dále tu máme třeba podobné <code>data-filter-continuation</code>, která naopak je podobná <code>data-continuation-str</code> a <code>data-continuation-prompt</code>, který určuje co přesně se ukáže na daném pokračovacím řádku:</p>
-        
-        <span class="out">Ukázka:</span>
-
-        <pre
-            class="command-line"
-            data-prompt="MySQL>"
-            data-continuation-prompt="->"
-            data-filter-output="(out)"
-            data-filter-continuation="(con)"
-        >
-            <code class="lang-sql">
-                set @my_var = 'foo';
-                set @my_other_var = 'bar';
-                (out)
-                CREATE TABLE people (
-                (con)first_name VARCHAR(30) NOT NULL,
-                (con)last_name VARCHAR(30) NOT NULL
-                (con));
-                (out)Query OK, 0 rows affected (0.09 sec)
-                (out)
-                insert into people
-                (con)values ('John', 'Doe');
-                (out)Query OK, 1 row affected (0.02 sec)
-                (out)
-                select *
-                (con)from people
-                (con)order by last_name;
-                (out)+------------+-----------+
-                (out)| first_name | last_name |
-                (out)+------------+-----------+
-                (out)| John       | Doe       |
-                (out)+------------+-----------+
-                (out)1 row in set (0.00 sec)
-            </code>
-        </pre>
-
-        <span class="out">Zápis ukázky:</span>
-
-        <pre
-            class="line-numbers"
-            data-start="-7"
-        >
-            <code class="lang-html">
-                &lt;pre
-                    class="command-line"
-                    data-prompt="MySQL>"
-                    data-continuation-prompt="->"
-                    data-filter-output="(out)"
-                    data-filter-continuation="(con)"
-                &gt;
-                    &lt;code class="lang-sql"&gt;
-                        set @my_var = 'foo';
-                        set @my_other_var = 'bar';
-                        (out)
-                        CREATE TABLE people (
-                        (con)first_name VARCHAR(30) NOT NULL,
-                        (con)last_name VARCHAR(30) NOT NULL
-                        (con));
-                        (out)Query OK, 0 rows affected (0.09 sec)
-                        (out)
-                        insert into people
-                        (con)values ('John', 'Doe');
-                        (out)Query OK, 1 row affected (0.02 sec)
-                        (out)
-                        select *
-                        (con)from people
-                        (con)order by last_name;
-                        (out)+------------+-----------+
-                        (out)| first_name | last_name |
-                        (out)+------------+-----------+
-                        (out)| John       | Doe       |
-                        (out)+------------+-----------+
-                        (out)1 row in set (0.00 sec)
-                    &lt;/code&gt;
-                &lt;/pre&gt;
-            </code>
-        </pre>
-
-        <p><code>data-continuation-prompt</code> má v <b>default</b> nastavení právě <code>&gt;</code>.</p>
-
-<!--============================================
-=             Normalize Whitespace             =
-=============================================-->
-
-        <h2 id="normalize-whitespace">Normalize Whitespace</h2>
-        <p><span class="plug"><a href="https://prismjs.com/plugins/normalize-whitespace/" target="_blank">Normalize Whitespace</a></span></p>
-
-        <p>Automaticky odstraňuje zbytečné odsazení a prázdné řádky na začátku a konci kódového bloku u značek <code>&lt;pre&gt;</code>, takže kód vypadá vždy čistě bez ohledu na formátování HTML.</p>
-
-        <span class="out">Ukázka:</span>
-
-        <pre class="no-whitespace-normalization">
-            <code class="lang-javascript">
-                // Tento plugin funguje automaticky na pozadí pro všechny bloky.
-                // Lze ho případně konfiguruje v JS skriptu:
-                Prism.plugins.NormalizeWhitespace.setDefaults({
-                    'remove-trailing': true,
-                    'remove-indent': true,
-                    'left-trim': true,
-                    'right-trim': true
-                });
-            </code>
-        </pre>
-
-        <span class="out">Zápis ukázky:</span>
-
-        <pre>
-            <code class="lang-html">
-                &lt;!DOCTYPE html&gt;
-                &lt;html lang="cs"&gt;
-                &lt;head&gt;
-                    &lt;meta charset="UTF-8"&gt;
-                    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-                    &lt;title&gt;Zápis ukázky&lt;/title&gt;
-                    &lt;link rel="stylesheet" href="./styles/prism.css"&gt;
-                &lt;/head&gt;
-                &lt;body&gt;
-                    &lt;main&gt;
-                        &lt;pre class="no-whitespace-normalization"&gt;
-                            &lt;code class="lang-javascript"&gt;
-                                // Tento plugin funguje automaticky na pozadí pro všechny bloky.
-                                // Lze ho případně konfiguruje v JS skriptu:
-                                Prism.plugins.NormalizeWhitespace.setDefaults({
-                                    'remove-trailing': true,
-                                    'remove-indent': true,
-                                    'left-trim': true,
-                                    'right-trim': true
-                                });
-                            &lt;/code&gt;
-                        &lt;/pre&gt;
-                    &lt;script src="./utils/prism.js"&gt;&lt;/script&gt;
-                &lt;/body&gt;
-                &lt;/html&gt;
-            </code>
-        </pre>
-
-<!--============================================
-=                   Toolbar                    =
-=============================================-->
-
-        <h2 id="toolbar">Nástrojová lišta (Toolbar)</h2>
-        <p><span class="plug"><a href="https://prismjs.com/plugins/toolbar/" target="_blank">Toolbar</a></span></p>
-
-        <p>Základní panel nad kódovým blokem, který slouží jako kontejner pro tlačítka a informace. Máme zde <a href="#show-language">Název jazyka</a> a <a href="#copy-to-clipboard">Tlačítko pro kopírování</a>.</p>
-
-<!--============================================
-=              Copy to Clipboard               =
-=============================================-->
-
-        <h2 id="copy-to-clipboard">Tlačítko Kopírovat</h2>
-        <p><span class="plug"><a href="https://prismjs.com/plugins/copy-to-clipboard/" target="_blank">Copy to Clipboard Button</a></span></p>
-
-        <p>Přidá do horní lišty kódu tlačítko, které uživateli umožní jedním kliknutím zkopírovat celý kód do schránky.</p>
-        <p><b>Je nutné dodat, že aby nám toto fungovalo, potřebujeme také <a href="#toolbar">Toolbar</a>.</b></p>
-
-        <p><code>data-prismjs-copy</code> je default zpráva, která se zobrazí před kliknutím.</p>
-        <p><code>data-prismjs-copy-error</code> je zpráva zobrazená po špatném zkopírovaní.</p>
-        <p><code>data-prismjs-copy-success</code> je zpráva zobrazující se po úspěšném zkopírovaní.</p>
-        <p><code>data-prismjs-copy-timeout</code> je časovač (v milisekundách) po zkopírování. Určuje, jak dlouho se zobrazí zpráva po kliknutí na tlačítko.</p>
-
-        <span class="out">Ukázka:</span>
-
-        <pre data-prismjs-copy="Zkopírovat schránky">
-            <code class="lang-text">
-                Tohle je ukázka Kopírovacího tlačítka.
-            </code>
-        </pre>
-
-        <p>V tomto dokumentu se tlačítko zobrazuje neustále, ale v originálu se zobrazí až po najetí na blok kódu.</p>
-
-<!--============================================
-=                 Match Braces                 =
-=============================================-->
-
-        <h2 id="match-braces">Zvýraznění shodných závorek</h2>
-        <p><span class="plug"><a href="https://prismjs.com/plugins/match-braces/" target="_blank">Match Braces</a></span></p>
-
-        <p><b>Match Braces</b> vytváří jednoduché a přehledné zvýrazňování závorek, zapomoci najetí nebo kliknutí na závorky.</p>
-        <p>K jeho zapnutí složí <code>match-braces</code>, který kolem závorek vytvoří obdelníček.</p>
-        <p>Chceme-li, aby byli vidět ihned bez najíždění či klikání stačí použít <code>rainbow-braces</code>, která je zbarví do barevna, ale nepodporuje obdelníčkové zobrazení.</p>
-        <p>Lze také použít <code>no-brace-hover</code>, aby se nezvýrazňovali při najetí, nebo <code>no-brace-select</code>, aby se nedokázali vybrat.</p>
-        <p>Tyto třídy lze kombinovat a vytvořit tak barevné zobrazovací závorky.</p>
-
-        <span class="out">Ukázka 1 (match-braces):</span>
-
-        <pre class="match-braces">
-            <code class="lang-py">
-                function test() {
-                    if (true) {
-                        console.log([1, 2, 3]);
-                    }
-                }
-            </code>
-        </pre>
-
-        <span class="out">Ukázka 2 (match-braces | no-brace-hover):</span>
-
-        <pre class="match-braces no-brace-hover">
-            <code class="lang-py">
-                function test() {
-                    if (true) {
-                        console.log([1, 2, 3]);
-                    }
-                }
-            </code>
-        </pre>
-
-        <span class="out">Ukázka 3 (match-braces | no-brace-select):</span>
-
-        <pre class="match-braces no-brace-select">
-            <code class="lang-py">
-                function test() {
-                    if (true) {
-                        console.log([1, 2, 3]);
-                    }
-                }
-            </code>
-        </pre>
-
-        <span class="out">Ukázka 4 (match-braces | no-brace-hover | no-brace-select):</span>
-
-        <pre class="match-braces no-brace-hover no-brace-select">
-            <code class="lang-py">
-                function test() {
-                    if (true) {
-                        console.log([1, 2, 3]);
-                    }
-                }
-            </code>
-        </pre>
-
-        <span class="out">Ukázka 5 (match-braces | rainbow-braces):</span>
-
-        <pre class="match-braces rainbow-braces">
-            <code class="lang-py">
-                function test() {
-                    if (true) {
-                        console.log([1, 2, 3]);
-                    }
-                }
-            </code>
-        </pre>
-
-        <span class="out">Ukázka 6 (match-braces | rainbow-braces | no-brace-hover):</span>
-
-        <pre class="match-braces rainbow-braces no-brace-hover">
-            <code class="lang-py">
-                function test() {
-                    if (true) {
-                        console.log([1, 2, 3]);
-                    }
-                }
-            </code>
-        </pre>
-
-        <span class="out">Ukázka 7 (match-braces | rainbow-braces | no-brace-select):</span>
-
-        <pre class="match-braces rainbow-braces no-brace-select">
-            <code class="lang-py">
-                function test() {
-                    if (true) {
-                        console.log([1, 2, 3]);
-                    }
-                }
-            </code>
-        </pre>
-
-        <span class="out">Ukázka 8 (match-braces | rainbow-braces | no-brace-hover | no-brace-select):</span>
-
-        <pre class="match-braces rainbow-braces no-brace-hover no-brace-select">
-            <code class="lang-py">
-                function test() {
-                    if (true) {
-                        console.log([1, 2, 3]);
-                    }
-                }
-            </code>
-        </pre>
-
-<!--============================================
-=                   Treeview                   =
-=============================================-->
-
-        <h2 id="treeview">Strukturované zobrazení složek (Treeview)</h2>
-        <p><span class="plug"><a href="https://prismjs.com/plugins/treeview/" target="_blank">Treeview</a></span></p>
-
-        <p>Pro vykreslení souborové architektury potřebujeme mít na značce <code>&lt;code&gt;</code> třídu <code>language-treeview</code> (<code>lang-treeview</code>).</p>
-
-        <span class="out">Ukázka 1:</span>
-
-        <pre>
-            <code class="lang-treeview">
-                root_folder/
-                |-- a first folder/
-                |   |-- holidays.mov
-                |   |-- javascript-file.js
-                |   `-- some_picture.jpg
-                |-- documents/
-                |   |-- spreadsheet.xls
-                |   |-- manual.pdf
-                |   |-- document.docx
-                |   `-- presentation.ppt
-                |-- empty_folder/
-                |-- going deeper/
-                |   |-- going deeper/
-                |   |   `-- going deeper/
-                |   |        `-- going deeper/
-                |   |            `-- .secret_file
-                |   |-- style.css
-                |   `-- index.html
-                |-- music and movies/
-                |   |-- great-song.mp3
-                |   |-- S01E02.new.episode.avi
-                |   |-- S01E02.new.episode.nfo
-                |   `-- track 1.cda
-                |-- .gitignore
-                |-- .htaccess
-                |-- .npmignore
-                |-- archive 1.zip
-                |-- archive 2.tar.gz
-                |-- logo.svg
-                `-- README.md
-            </code>
-        </pre>
-
-        <span class="out">Ukázka 2:</span>
-
-        <pre>
-            <code class="lang-treeview">
-                root_folder/
-                ├── a first folder/
-                │   ├── holidays.mov
-                │   ├── javascript-file.js
-                │   └── some_picture.jpg
-                ├── documents/
-                │   ├── spreadsheet.xls
-                │   ├── manual.pdf
-                │   ├── document.docx
-                │   └── presentation.ppt
-                ├── empty_folder/
-                ├── going deeper/
-                │   ├── going deeper/
-                │   │   └── going deeper/
-                │   │        └── going deeper/
-                │   │            └── .secret_file
-                │   ├── style.css
-                │   └── index.html
-                ├── music and movies/
-                │   ├── great-song.mp3
-                │   ├── S01E02.new.episode.avi
-                │   ├── S01E02.new.episode.nfo
-                │   └── track 1.cda
-                ├── .gitignore
-                ├── .htaccess
-                ├── .npmignore
-                ├── archive 1.zip
-                ├── archive 2.tar.gz
-                ├── logo.svg
-                └── README.md
-            </code>
-        </pre>
-
-        <p>Máme dva způsoby na zápis:</p>
-
-        <pre data-language="Treeview preview">
-            <code class="lang-txt">
-                root_folder/
-                |-- a first folder/
-                |   |-- javascript-file.js
-                |   `-- some_picture.jpg
-                |-- going deeper/
-                |   `-- going deeper/
-                |        `-- going deeper/
-                |            `-- .secret_file
-                `-- README.md
-
-                NEBO
-
-                root_folder/
-                ├── a first folder/
-                │   ├── javascript-file.js
-                │   └── some_picture.jpg
-                ├── going deeper/
-                │   └── going deeper/
-                │        └── going deeper/
-                │            └── .secret_file
-                └── README.md
-            </code>
-        </pre>
-
-        <p>V první variantě vidíme využití <code>|</code>, <code>-</code> a <code>`</code>, kdežto v druhé vidíme využití tzv. box drawing symbolů <code>│</code>, <code>├</code>, <code>└</code> a <code>─</code>.
-        </p>
-
-<!-------------------  Footer  -------------------->
-        <footer>
-                <p>Created by <i>Google Gemini (AI)</i> and <i>Tadeáš Vosyka</i>.</p>
-            <p>&copy; 2026 — Všechna práva vyhrazena.</p>
-        </footer>
-    </main>
-
+    <div class="main">
+        <div class="topbar">
+            <button type="button" id="menu-btn" aria-controls="sidebar">Menu</button>
+            <span>PrismHelp &ndash; CodeDocs</span>
+        </div>
+        <div class="stripe"></div>
+
+        <main class="content">
+            <header class="hero">
+                <h1>PrismJS Pluginy</h1>
+                <p>
+                    Přehledná nápověda, dokumentace a interaktivní tahák pro použití jednotlivých pluginů knihovny PrismJS v projektu CodeDocs.
+                </p>
+            </header>
+
+            <!-- ======================================================== -->
+            <!-- 1. HLAVNÍ STRUKTURA                                      -->
+            <!-- ======================================================== -->
+            <section id="hlavni-struktura">
+                <h2>Hlavní struktura</h2>
+                <p>
+                    PrismJS zajišťuje barevné zvýraznění syntaxe kódových bloků na webu. Zapisuje se pomocí značky <code>&lt;pre&gt;</code> a v ní vnořené značky <code>&lt;code&gt;</code> s příslušnou třídou určující jazyk (např. <code>class="language-html"</code> nebo <code>class="lang-python"</code>).
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>Struktura kódového bloku</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-html">
+                            &lt;pre&gt;
+                                &lt;code class="language-txt"&gt;
+                                    Prostor pro kód
+                                &lt;/code&gt;
+                            &lt;/pre&gt;
+                            
+                            &lt;!-- nebo zkráceně --&gt;
+                            
+                            &lt;pre&gt;
+                                &lt;code class="lang-txt"&gt;
+                                    Prostor pro kód
+                                &lt;/code&gt;
+                            &lt;/pre&gt;
+                        </code>
+                    </pre>
+                </figure>
+
+                <p>
+                    Pluginy se aktivují přidáním odpovídající třídy nebo datového atributu (např. <code>class="line-numbers"</code>, <code>data-line="1, 4-6"</code>) přímo ke značce <code>&lt;pre&gt;</code>. Pokud chceme, aby plugin platil pro celou stránku, lze třídu přidat i k elementu <code>&lt;body&gt;</code>.
+                </p>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 2. LINE NUMBERS                                          -->
+            <!-- ======================================================== -->
+            <section id="line-numbers">
+                <h2>Číslování řádků (Line Numbers)</h2>
+                <p>
+                    <span class="plug"><a href="https://prismjs.com/plugins/line-numbers/" target="_blank" rel="noopener">Line Numbers</a></span>
+                </p>
+                <p>
+                    Plugin <strong>Line Numbers</strong> přidá na levý okraj číslování řádků. Aktivuje se přidáním třídy <code>line-numbers</code> ke značce <code>&lt;pre&gt;</code>. Pro případné selektivní vypnutí na konkrétním bloku slouží třída <code>no-line-numbers</code>.
+                </p>
+
+                <span class="out">Základní ukázka číslování:</span>
+                <figure class="code">
+                    <figcaption>
+                        <span>HTML</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre class="line-numbers">
+                        <code class="lang-html">
+                            &lt;!DOCTYPE html&gt;
+                            &lt;html lang="cs"&gt;
+                            &lt;head&gt;
+                                &lt;meta charset="UTF-8"&gt;
+                                &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+                                &lt;title&gt;Dokument&lt;/title&gt;
+                            &lt;/head&gt;
+                            &lt;body&gt;
+                                &lt;h1&gt;Ahoj světe&lt;/h1&gt;
+                            &lt;/body&gt;
+                            &lt;/html&gt;
+                        </code>
+                    </pre>
+                </figure>
+
+                <p>
+                    Pomocí atributu <code>data-start</code> můžeme určit výchozí počáteční číslo řádku:
+                </p>
+
+                <span class="out">Ukázka s data-start="5":</span>
+                <figure class="code">
+                    <figcaption>
+                        <span>HTML</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre class="line-numbers"
+                         data-start="5">
+                        <code class="lang-html">
+                            &lt;head&gt;
+                                &lt;title&gt;Dokument&lt;/title&gt;
+                            &lt;/head&gt;
+                            &lt;body&gt;
+                                &lt;h1&gt;Ahoj světe&lt;/h1&gt;
+                            &lt;/body&gt;
+                            &lt;/html&gt;
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 3. LINE HIGHLIGHT                                        -->
+            <!-- ======================================================== -->
+            <section id="line-highlight">
+                <h2>Zvýraznění řádků (Line Highlight)</h2>
+                <p>
+                    <span class="plug"><a href="https://prismjs.com/plugins/line-highlight/" target="_blank" rel="noopener">Line Highlight</a></span>
+                </p>
+                <p>
+                    Pomocí atributu <code>data-line</code> můžeme vizuálně podbarvit klíčové řádky kódu. Lze zadat jednotlivá čísla i rozsahy oddělené čárkou, např. <code>data-line="1, 4-6"</code>.
+                </p>
+
+                <span class="out">Ukázka zvýraznění řádků 1 a 4 až 6:</span>
+                <figure class="code">
+                    <figcaption>
+                        <span>HTML</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre data-line="1, 4-6">
+                        <code class="lang-html">
+                            &lt;!DOCTYPE html&gt;
+                            &lt;html lang="cs"&gt;
+                            &lt;head&gt;
+                                &lt;meta charset="UTF-8"&gt;
+                                &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+                                &lt;title&gt;Zvýraznění řádků&lt;/title&gt;
+                            &lt;/head&gt;
+                            &lt;body&gt;
+                            &lt;/body&gt;
+                            &lt;/html&gt;
+                        </code>
+                    </pre>
+                </figure>
+
+                <p>
+                    Pokud plugin zkombinujeme s číslováním <code>class="line-numbers"</code>, zvýrazněné řádky se přizpůsobí posunutému číslování i atributu <code>data-start</code>:
+                </p>
+
+                <span class="out">Kombinace s číslováním a data-start="10":</span>
+                <figure class="code">
+                    <figcaption>
+                        <span>JS</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre class="line-numbers"
+                         data-start="10"
+                         data-line="11-13">
+                        <code class="lang-javascript">
+                            function vypocet(a, b) {
+                                const vysledek = a + b;
+                                console.log("Součet:", vysledek);
+                                return vysledek;
+                            }
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 4. SHOW LANGUAGE                                         -->
+            <!-- ======================================================== -->
+            <section id="show-language">
+                <h2>Zobrazení jazyka (Show Language)</h2>
+                <p>
+                    <span class="plug"><a href="https://prismjs.com/plugins/show-language/" target="_blank" rel="noopener">Show Language</a></span>
+                </p>
+                <p>
+                    Tento plugin ve spolupráci s nástrojovou lištou automaticky zobrazí štítek s názvem použitého jazyka v pravém horním rohu kódového bloku.
+                </p>
+
+                <span class="out">Automatický název podle třídy lang-py:</span>
+                <figure class="code">
+                    <figcaption>
+                        <span>PY</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-python">
+                            text = "Tohle je kód v jazyce Python."
+                            print(text)
+                        </code>
+                    </pre>
+                </figure>
+
+                <p>
+                    Pokud chceme zobrazit vlastní popisek namísto výchozího názvu, stačí použít atribut <code>data-language="..."</code>:
+                </p>
+
+                <span class="out">Vlastní text přes data-language="HyperText Markup Language":</span>
+                <figure class="code">
+                    <figcaption>
+                        <span>HyperText Markup Language</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre data-language="HyperText Markup Language">
+                        <code class="lang-html">
+                            &lt;p&gt;Tohle je ukázka s vlastním popiskem jazyka.&lt;/p&gt;
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 5. INLINE COLOR                                          -->
+            <!-- ======================================================== -->
+            <section id="inline-color">
+                <h2>Náhled barev (Inline Color)</h2>
+                <p>
+                    <span class="plug"><a href="https://prismjs.com/plugins/inline-color/" target="_blank" rel="noopener">Inline Color</a></span>
+                </p>
+                <p>
+                    Plugin v CSS a stylových souborech detekuje zápisy barev (HEX, RGB, HSL) a vloží před ně malý interaktivní barevný vzorek.
+                </p>
+
+                <span class="out">Ukázka zápisu CSS barev:</span>
+                <figure class="code">
+                    <figcaption>
+                        <span>CSS</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-css">
+                            .paleta {
+                                background-color: #ff5733;
+                                color: rgba(0, 0, 0, 0.85);
+                                border-color: hsl(210, 100%, 56%);
+                            }
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 6. COMMAND LINE                                          -->
+            <!-- ======================================================== -->
+            <section id="command-line">
+                <h2>Příkazová řádka (Command Line)</h2>
+                <p>
+                    <span class="plug"><a href="https://prismjs.com/plugins/command-line/" target="_blank" rel="noopener">Command Line</a></span>
+                </p>
+                <p>
+                    Plugin <strong>Command Line</strong> slouží pro simulaci terminálového promptu a výstupů příkazů. Značce <code>&lt;pre&gt;</code> přiřadíme třídu <code>command-line</code>.
+                </p>
+
+                <span class="out">Základní terminálový prompt:</span>
+                <figure class="code">
+                    <figcaption>
+                        <span>SH</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre class="command-line"
+                         data-user="code"
+                         data-host="docs">
+                        <code class="lang-bash">
+                            whoami
+                            uptime
+                        </code>
+                    </pre>
+                </figure>
+
+                <p>
+                    Pomocí atributu <code>data-output</code> můžeme určit, které řádky představují výstup terminálu (nebudou mít prompt):
+                </p>
+
+                <span class="out">Ukázka s označením výstupu (data-output="2"):</span>
+                <figure class="code">
+                    <figcaption>
+                        <span>SH</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre class="command-line"
+                         data-user="code"
+                         data-host="docs"
+                         data-output="2">
+                        <code class="lang-bash">
+                            whoami
+                            code
+                        </code>
+                    </pre>
+                </figure>
+
+                <p>
+                    Pro PowerShell nebo MySQL konzoli lze nastavit vlastní prompt přes <code>data-prompt</code> a víceřádkové pokračování přes <code>data-continuation-prompt</code>:
+                </p>
+
+                <span class="out">Ukázka PowerShell promptu:</span>
+                <figure class="code">
+                    <figcaption>
+                        <span>PS1</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre class="command-line"
+                         data-prompt="PS C:\Users\CodeDocs>"
+                         data-output="2">
+                        <code class="lang-powershell">
+                            Get-Location
+                            Path: C:\Users\CodeDocs
+                        </code>
+                    </pre>
+                </figure>
+
+                <span class="out">Ukázka SQL promptu s pokračováním:</span>
+                <figure class="code">
+                    <figcaption>
+                        <span>SQL</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre class="command-line"
+                         data-prompt="mysql>"
+                         data-continuation-prompt="->"
+                         data-filter-output="(out)"
+                         data-filter-continuation="(con)">
+                        <code class="lang-sql">
+                            CREATE TABLE uzivatele (
+                            (con)id INT PRIMARY KEY,
+                            (con)jmeno VARCHAR(50)
+                            (con));
+                            (out)Query OK, 0 rows affected (0.02 sec)
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 7. NORMALIZE WHITESPACE                                  -->
+            <!-- ======================================================== -->
+            <section id="normalize-whitespace">
+                <h2>Normalizace mezer (Normalize Whitespace)</h2>
+                <p>
+                    <span class="plug"><a href="https://prismjs.com/plugins/normalize-whitespace/" target="_blank" rel="noopener">Normalize Whitespace</a></span>
+                </p>
+                <p>
+                    Tento plugin automaticky odstraňuje přebytečné odsazení a prázdné řádky na začátku a na konci bloků <code>&lt;pre&gt;</code>, takže kód v HTML může být přehledně odsazený a v prohlížeči se zobrazí zarovnaný k levému okraji.
+                </p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>JS</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-javascript">
+                            Prism.plugins.NormalizeWhitespace.setDefaults({
+                                'remove-trailing': true,
+                                'remove-indent': true,
+                                'left-trim': true,
+                                'right-trim': true
+                            });
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 8. TOOLBAR & COPY BUTTON                                 -->
+            <!-- ======================================================== -->
+            <section id="toolbar-a-kopirovani">
+                <h2>Nástrojová lišta a tlačítko Kopírovat</h2>
+                <p>
+                    <span class="plug"><a href="https://prismjs.com/plugins/toolbar/" target="_blank" rel="noopener">Toolbar</a></span>
+                    <span class="plug"><a href="https://prismjs.com/plugins/copy-to-clipboard/" target="_blank" rel="noopener">Copy to Clipboard</a></span>
+                </p>
+                <p>
+                    <strong>Toolbar</strong> vytváří kontejner nad blokem kódu pro tlačítka a informace. Plugin <strong>Copy to Clipboard</strong> do něj vkládá tlačítko pro rychlé zkopírování obsahu do schránky.
+                </p>
+
+                <span class="out">Ukázka kódového bloku s Toolbar tlačítkem:</span>
+                <figure class="code">
+                    <figcaption>
+                        <span>JS</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre data-prismjs-copy="Zkopírovat"
+                         data-prismjs-copy-success="Zkopírováno!">
+                        <code class="lang-javascript">
+                            // Kliknutím na tlačítko vpravo nahoře zkopíruješ tento kód
+                            const greeting = "Ahoj z CodeDocs!";
+                            console.log(greeting);
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 9. MATCH BRACES                                          -->
+            <!-- ======================================================== -->
+            <section id="match-braces">
+                <h2>Párování závorek (Match Braces)</h2>
+                <p>
+                    <span class="plug"><a href="https://prismjs.com/plugins/match-braces/" target="_blank" rel="noopener">Match Braces</a></span>
+                </p>
+                <p>
+                    Umožňuje přehledné párování a zvýraznění závorek. Při najetí nebo kliknutí na závorku se automaticky zvýrazní i její odpovídající protějšek.
+                </p>
+                <ul>
+                    <li><code>match-braces</code> &ndash; základní zvýraznění obdélníkem při najetí</li>
+                    <li><code>rainbow-braces</code> &ndash; víceúrovňové duhové obarvení vnořených závorek</li>
+                    <li><code>no-brace-hover</code> &ndash; vypnutí hover efektu</li>
+                    <li><code>no-brace-select</code> &ndash; vypnutí označení při kliknutí</li>
+                </ul>
+
+                <span class="out">Ukázka duhové syntaxe (rainbow-braces):</span>
+                <figure class="code">
+                    <figcaption>
+                        <span>JS</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre class="match-braces rainbow-braces">
+                        <code class="lang-javascript">
+                            function vypocet(x) {
+                                if (x > 0) {
+                                    let pole = [1, 2, [3, 4, (5 * 6)]];
+                                    return pole;
+                                }
+                            }
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- 10. TREEVIEW                                             -->
+            <!-- ======================================================== -->
+            <section id="treeview">
+                <h2>Stromová struktura složek (Treeview)</h2>
+                <p>
+                    <span class="plug"><a href="https://prismjs.com/plugins/treeview/" target="_blank" rel="noopener">Treeview</a></span>
+                </p>
+                <p>
+                    Plugin pro vizualizaci adresářových struktur. Stačí nastavit třídu <code>language-treeview</code>. Zápis podporuje jak klasické ASCII znaky (<code>|</code>, <code>|--</code>, <code>`--</code>), tak box-drawing znaky (<code>│</code>, <code>├──</code>, <code>└──</code>).
+                </p>
+
+                <span class="out">Ukázka vykreslení struktury projektu:</span>
+                <figure class="code">
+                    <figcaption>
+                        <span>TreeView</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-treeview">
+                            code-website/
+                            |-- index.html
+                            |-- cards.html
+                            |-- pages/
+                            |   |-- c/
+                            |   |   `-- index.html
+                            |   |-- sh/
+                            |   |   `-- index.html
+                            |   `-- style-preview.html
+                            |-- styles/
+                            |   |-- primary-style.css
+                            |   |-- cards.css
+                            |   `-- prism.css
+                            `-- utils/
+                                |-- prism.js
+                                `-- typography.js
+                        </code>
+                    </pre>
+                </figure>
+
+                <p>V psané podobě potom takto:</p>
+
+                <figure class="code">
+                    <figcaption>
+                        <span>Textová ukázka</span>
+                        <button class="copy" type="button">Kopírovat</button>
+                    </figcaption>
+                    <pre>
+                        <code class="lang-txt">
+                            code-website/
+                            |-- index.html
+                            |-- cards.html
+                            |-- pages/
+                            |   |-- c/
+                            |   |   `-- index.html
+                            |   |-- sh/
+                            |   |   `-- index.html
+                            |   `-- style-preview.html
+                            |-- styles/
+                            |   |-- primary-style.css
+                            |   |-- cards.css
+                            |   `-- prism.css
+                            `-- utils/
+                                |-- prism.js
+                                `-- typography.js
+                            
+                            či
+
+                            code-website/
+                            ├── index.html
+                            ├── cards.html
+                            ├── pages/
+                            │   ├── c/
+                            │   │   └── index.html
+                            │   ├── sh/
+                            │   │   └── index.html
+                            │   └── style-preview.html
+                            ├── styles/
+                            │   ├── primary-style.css
+                            │   ├── cards.css
+                            │   └── prism.css
+                            └── utils/
+                                ├── prism.js
+                                └── typography.js
+                        </code>
+                    </pre>
+                </figure>
+            </section>
+
+            <footer>
+                <p>Created by <span class="person">Tadeáš Vosyka</span>.</p>
+                <p>&copy; 2026 — Všechna práva vyhrazena.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- PrismJS pro lokální zvýraznění syntaxe -->
     <script src="../utils/prism.js"></script>
     <script src="../utils/typography.js"></script>
+    <script>
+        (function () {
+            var root = document.documentElement;
+
+            /* --- Přepínač motivu (Dark / Light) --- */
+            var label = document.getElementById('theme-label');
+            function syncLabel() {
+                if (label) {
+                    label.textContent = root.dataset.theme === 'dark' ? 'Světlý režim' : 'Tmavý režim';
+                }
+            }
+            syncLabel();
+
+            var toggleBtn = document.getElementById('theme-toggle');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', function () {
+                    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                    root.dataset.theme = next;
+                    try { localStorage.setItem('theme', next); } catch (e) {}
+                    syncLabel();
+                });
+            }
+
+            /* --- Generování navigace TOC z <section id> + <h2> --- */
+            var toc = document.getElementById('toc');
+            var sections = document.querySelectorAll('.content section[id]');
+            sections.forEach(function (s) {
+                var h2 = s.querySelector('h2');
+                if (h2) {
+                    var a = document.createElement('a');
+                    a.href = '#' + s.id;
+                    a.textContent = h2.textContent;
+                    toc.appendChild(a);
+                }
+            });
+
+            /* --- Zvýraznění aktivní sekce v TOC při posouvání --- */
+            var links = toc.querySelectorAll('a');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    links.forEach(function (l) {
+                        l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+                    });
+                });
+            }, { rootMargin: '-15% 0px -75% 0px' });
+            sections.forEach(function (s) { io.observe(s); });
+
+            /* --- Kopírování kódu do schránky --- */
+            document.querySelectorAll('.copy').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var figure = btn.closest('.code');
+                    if (!figure) return;
+                    var codeElem = figure.querySelector('code');
+                    if (!codeElem) return;
+                    var text = codeElem.textContent;
+
+                    navigator.clipboard.writeText(text).then(function () {
+                        var origText = btn.textContent;
+                        btn.textContent = 'Zkopírováno';
+                        btn.classList.add('done');
+                        setTimeout(function () {
+                            btn.textContent = origText;
+                            btn.classList.remove('done');
+                        }, 1600);
+                    }).catch(function() {
+                        btn.textContent = 'Chyba';
+                    });
+                });
+            });
+
+            /* --- Mobilní otevírání bočního menu --- */
+            var body = document.body;
+            var menuBtn = document.getElementById('menu-btn');
+            if (menuBtn) {
+                menuBtn.addEventListener('click', function () {
+                    body.classList.toggle('menu-open');
+                });
+            }
+            if (toc) {
+                toc.addEventListener('click', function () {
+                    body.classList.remove('menu-open');
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

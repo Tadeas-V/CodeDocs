@@ -4,30 +4,33 @@
     --accent: #cbd5e1;
 }
 
-/* ===== barvy jazyků ===== */
-.prism-help { --brand:#4cd734; --accent:#dab75f; }
-.lang-ahk   { --brand:#3b8f5a; --accent:#c9e265; }
-.lang-bat   { --brand:#3c3c3c; --accent:#3aa0ff; }
-.lang-c     { --brand:#00599c; --accent:#a8b9cc; }
-.lang-cpp   { --brand:#004482; --accent:#659ad2; }
-.lang-cs    { --brand:#68217a; --accent:#a179dc; }
-.lang-css   { --brand:#2965f1; --accent:#7fd3ff; }
-.czech      { --brand:#11457e; --accent:#d7141a; --on-brand:#ffffff; }
-.lang-html  { --brand:#e34c26; --accent:#f7b955; }
-.lang-js    { --brand:#f7df1e; --accent:#9aa0a6; --on-brand:#1b1b1b; }
-.lang-json  { --brand:#5b6770; --accent:#f5a623; }
-.lang-jsonl { --brand:#2f6f78; --accent:#f5a623; }
-.math       { --brand:#4338ca; --accent:#f59e0b; }
-.lang-md    { --brand:#2b2f3a; --accent:#7aa2f7; }
-.lang-mmd   { --brand:#ff3670; --accent:#1ec8c8; }
-.lang-php   { --brand:#4f5b93; --accent:#aeb2e0; }
-.lang-ps1   { --brand:#012456; --accent:#6ec1ff; }
-.lang-py    { --brand:#3776ab; --accent:#ffd43b; }
-.lang-sh    { --brand:#1f2933; --accent:#4eaa25; }
-.lang-sql   { --brand:#00758f; --accent:#f29111; }
-.lang-tex   { --brand:#008080; --accent:#d9a441; }
-.lang-xml   { --brand:#8a5a2b; --accent:#7fc8a9; }
-.lang-yaml  { --brand:#cb171e; --accent:#f2c14e; }
+/* ===== barvy jazyků a pomocných stránek ===== */
+.home-preview   { --brand:#475569; --accent:#cbd5e1; }
+.prism-help     { --brand:#4cd734; --accent:#dab75f; }
+.style-preview  { --brand:#a855f7; --accent:#ec4899; }
+.czech          { --brand:#11457e; --accent:#d7141a; --on-brand:#ffffff; }
+.math           { --brand:#4338ca; --accent:#f59e0b; }
+.math-help      { --brand:#4338ca; --accent:#   f59e0b; }
+.lang-ahk       { --brand:#3b8f5a; --accent:#c9e265; }
+.lang-bat       { --brand:#3c3c3c; --accent:#3aa0ff; }
+.lang-c         { --brand:#00599c; --accent:#a8b9cc; }
+.lang-cpp       { --brand:#004482; --accent:#659ad2; }
+.lang-cs        { --brand:#68217a; --accent:#a179dc; }
+.lang-css       { --brand:#2965f1; --accent:#7fd3ff; }
+.lang-html      { --brand:#e34c26; --accent:#f7b955; }
+.lang-js        { --brand:#f7df1e; --accent:#9aa0a6; --on-brand:#1b1b1b; }
+.lang-json      { --brand:#5b6770; --accent:#f5a623; }
+.lang-jsonl     { --brand:#2f6f78; --accent:#f5a623; }
+.lang-md        { --brand:#2b2f3a; --accent:#7aa2f7; }
+.lang-mmd       { --brand:#ff3670; --accent:#1ec8c8; }
+.lang-php       { --brand:#4f5b93; --accent:#aeb2e0; }
+.lang-ps1       { --brand:#012456; --accent:#6ec1ff; }
+.lang-py        { --brand:#3776ab; --accent:#ffd43b; }
+.lang-sh        { --brand:#1f2933; --accent:#4eaa25; }
+.lang-sql       { --brand:#00758f; --accent:#f29111; }
+.lang-tex       { --brand:#008080; --accent:#d9a441; }
+.lang-xml       { --brand:#8a5a2b; --accent:#7fc8a9; }
+.lang-yaml      { --brand:#cb171e; --accent:#f2c14e; }
 
 /* ===== odvozené hodnoty ===== */
 :root {
@@ -73,7 +76,7 @@ body {
 }
 
 
-.wrap {
+.content {
     max-width: 68rem;
     margin: 0 auto;
     padding: 3rem 1.5rem 5rem;
